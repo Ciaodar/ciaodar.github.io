@@ -1,0 +1,215 @@
+---
+import '../styles/global.css';
+import { SITE } from '@/config/site';
+import { UI, localizedHref, switchLocalePath, type Locale } from '@/i18n/ui';
+
+interface Props {
+  lang?: Locale;
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  canonicalUrl?: string;
+  mainClass?: string;
+}
+
+const {
+  lang = 'en',
+  title = UI[lang].siteTitle,
+  description = UI[lang].siteDescription,
+  ogType = 'website',
+  ogImage,
+  canonicalUrl,
+  mainClass = 'mx-auto w-full max-w-4xl flex-1 px-5 py-10 sm:px-8 sm:py-14',
+} = Astro.props;
+
+const t = UI[lang];
+const currentPath = Astro.url.pathname;
+const enHref = switchLocalePath(currentPath, 'en');
+const trHref = switchLocalePath(currentPath, 'tr');
+
+const resolvedCanonical =
+  canonicalUrl ?? (Astro.site ? new URL(currentPath, Astro.site).toString() : undefined);
+const enUrl = Astro.site ? new URL(enHref, Astro.site).toString() : undefined;
+const trUrl = Astro.site ? new URL(trHref, Astro.site).toString() : undefined;
+const resolvedOgImage =
+  ogImage && Astro.site ? new URL(ogImage, Astro.site).toString() : ogImage;
+
+const navItems = [
+  { label: t.nav.home, href: localizedHref('/', lang) },
+  { label: t.nav.projects, href: localizedHref('/projects', lang) },
+  { label: t.nav.mods, href: localizedHref('/mods', lang) },
+  { label: t.nav.blog, href: localizedHref('/blog', lang) },
+  { label: t.nav.cv, href: localizedHref('/cv', lang) },
+];
+
+function isActive(href: string): boolean {
+  const normCurrent = currentPath.replace(/\/+$/, '') || '/';
+  const normHref = href.replace(/\/+$/, '') || '/';
+  if (normHref === '/' || normHref === '/tr') return normCurrent === normHref;
+  return normCurrent === normHref || normCurrent.startsWith(`${normHref}/`);
+}
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.fullName} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {resolvedCanonical && <link rel="canonical" href={resolvedCanonical} />}
+    {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {trUrl && <link rel="alternate" hreflang="tr" href={trUrl} />}
+    {enUrl && <link rel="alternate" hreflang="x-default" href={enUrl} />}
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+    {resolvedCanonical && <meta property="og:url" content={resolvedCanonical} />}
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
+
+    <!-- Typography: IBM Plex Sans + JetBrains Mono (Turkish latin-ext included) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-primary print:hidden"
+    >
+      {t.skipToContent}
+    </a>
+
+    <header class="border-b border-border bg-bg print:hidden">
+      <div class="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-4 sm:px-8">
+        <a
+          href={localizedHref('/', lang)}
+          class="font-mono text-sm font-medium tracking-tight text-ink transition-colors duration-150 hover:text-accent"
+        >
+          {SITE.name}
+        </a>
+
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <nav aria-label={t.navLabel}>
+            <ul class="flex flex-wrap items-center gap-0.5 sm:gap-1">
+              {navItems.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={active ? 'page' : undefined}
+                      class:list={[
+                        'inline-flex min-h-[34px] items-center rounded-[2px] px-2 py-1 text-sm transition-colors duration-150 sm:px-2.5',
+                        active
+                          ? 'bg-surface-muted font-semibold text-ink'
+                          : 'text-ink-secondary hover:bg-surface-muted/70 hover:text-ink',
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div
+            role="group"
+            aria-label={t.langSwitchLabel}
+            class="flex items-center border-l border-border pl-3 font-mono text-xs"
+          >
+            <a
+              href={enHref}
+              aria-current={lang === 'en' ? 'true' : undefined}
+              class:list={[
+                'rounded-[2px] px-1.5 py-1 transition-colors duration-150',
+                lang === 'en'
+                  ? 'font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4'
+                  : 'text-ink-muted hover:text-ink',
+              ]}
+            >
+              EN
+            </a>
+            <span aria-hidden="true" class="px-0.5 text-border">/</span>
+            <a
+              href={trHref}
+              aria-current={lang === 'tr' ? 'true' : undefined}
+              class:list={[
+                'rounded-[2px] px-1.5 py-1 transition-colors duration-150',
+                lang === 'tr'
+                  ? 'font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4'
+                  : 'text-ink-muted hover:text-ink',
+              ]}
+            >
+              TR
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class={mainClass}>
+      <slot />
+    </main>
+
+    <footer class="border-t border-border bg-bg print:hidden">
+      <div class="mx-auto flex w-full max-w-4xl flex-col gap-3 px-5 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p class="tabular-nums">© {new Date().getFullYear()} {SITE.fullName}</p>
+        <div class="flex flex-wrap items-center gap-4 font-mono">
+          <a href={localizedHref('/cv', lang)} class="transition-colors duration-150 hover:text-ink">
+            {t.footer.atsCv}
+          </a>
+          <a
+            href={SITE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors duration-150 hover:text-ink"
+          >
+            GitHub
+          </a>
+          <a
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors duration-150 hover:text-ink"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={SITE.itch}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors duration-150 hover:text-ink"
+          >
+            itch.io
+          </a>
+          <a
+            href={SITE.nexusmods}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors duration-150 hover:text-ink"
+          >
+            NexusMods
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

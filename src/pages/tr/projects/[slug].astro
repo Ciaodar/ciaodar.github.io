@@ -1,0 +1,38 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ProjectLayout from '@/layouts/ProjectLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => data.lang === 'tr');
+  return projects.map((project) => ({
+    params: { slug: project.data.slugKey },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<ProjectLayout
+  lang="tr"
+  title={project.data.title}
+  description={project.data.description}
+  pubDate={project.data.pubDate}
+  status={project.data.status}
+  jam={project.data.jam}
+  award={project.data.award}
+  role={project.data.role}
+  team={project.data.team}
+  techStack={project.data.techStack}
+  repoUrl={project.data.repoUrl}
+  liveUrl={project.data.liveUrl}
+  youtubeUrl={project.data.youtubeUrl}
+  cover={project.data.cover}
+>
+  <Content />
+</ProjectLayout>

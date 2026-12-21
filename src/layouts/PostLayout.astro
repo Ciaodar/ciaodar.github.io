@@ -1,0 +1,72 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '@/config/site';
+import { UI, localizedHref, type Locale } from '@/i18n/ui';
+import { formatDate } from '@/utils/format';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  tags?: string[];
+}
+
+const { lang, title, description, pubDate, updatedDate, tags = [] } = Astro.props;
+const t = UI[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} — ${SITE.name}`}
+  description={description}
+  ogType="article"
+  mainClass="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-8 sm:py-14"
+>
+  <nav aria-label={t.breadcrumbLabel} class="mb-8">
+    <a
+      href={localizedHref('/blog', lang)}
+      class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors duration-150 hover:text-accent"
+    >
+      <span aria-hidden="true">←</span>
+      {t.blog.backToAll}
+    </a>
+  </nav>
+
+  <article>
+    <header class="mb-10 border-b border-border pb-8">
+      <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-ink-muted">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
+        {updatedDate && (
+          <span>
+            {t.blog.updated}:{' '}
+            <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, lang)}</time>
+          </span>
+        )}
+      </div>
+
+      <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+        {title}
+      </h1>
+
+      <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-secondary">
+        {description}
+      </p>
+
+      {tags.length > 0 && (
+        <ul aria-label={t.blog.tagsLabel} class="mt-5 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <li class="rounded-[2px] border border-border bg-surface-muted px-2 py-0.5 font-mono text-xs text-ink-secondary">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    <div class="prose editorial-prose max-w-none">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

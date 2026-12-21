@@ -1,0 +1,281 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+import { UI, localizedHref, type Locale } from '@/i18n/ui';
+import { formatDate, formatMonthYear } from '@/utils/format';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+
+const featuredProjects = (
+  await getCollection('projects', ({ data }) => data.lang === lang && data.featured)
+).sort((a, b) => a.data.order - b.data.order || b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const featuredMods = (
+  await getCollection('mods', ({ data }) => data.lang === lang && data.featured)
+)
+  .sort((a, b) => a.data.order - b.data.order || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+
+const latestPosts = (
+  await getCollection('blog', ({ data }) => data.lang === lang && !data.draft)
+)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout lang={lang} title={t.siteTitle} description={t.siteDescription}>
+  <!-- Hero -->
+  <section aria-labelledby="hero-title" class="pb-12 pt-2 sm:pb-16 sm:pt-6">
+    <p class="mb-4 font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
+      {t.home.eyebrow}
+    </p>
+    <h1
+      id="hero-title"
+      class="max-w-[18ch] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink"
+    >
+      {t.home.headline}
+    </h1>
+    <p class="mt-5 max-w-[60ch] text-base leading-[1.68] text-ink-secondary sm:text-lg">
+      {t.home.intro}
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href={localizedHref('/projects', lang)}
+        class="inline-flex min-h-[42px] items-center rounded-[2px] bg-primary px-5 py-2 text-sm font-medium text-on-primary transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
+      >
+        {t.home.ctaProjects}
+      </a>
+      <a
+        href={localizedHref('/mods', lang)}
+        class="inline-flex min-h-[42px] items-center rounded-[2px] border border-border bg-surface px-5 py-2 text-sm font-medium text-ink transition-[border-color,transform] duration-150 hover:border-border-strong active:scale-[0.98]"
+      >
+        {t.home.ctaMods}
+      </a>
+      <a
+        href={localizedHref('/cv', lang)}
+        class="inline-flex min-h-[42px] items-center rounded-[2px] px-3 py-2 font-mono text-xs text-ink-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+      >
+        {t.home.ctaCv} →
+      </a>
+    </div>
+  </section>
+
+  <!-- Selected Projects -->
+  <section aria-labelledby="selected-projects-title" class="border-t border-border py-12 sm:py-16">
+    <div class="mb-6 flex items-baseline justify-between gap-4">
+      <h2
+        id="selected-projects-title"
+        class="text-xl font-semibold tracking-[-0.015em] text-ink"
+      >
+        {t.home.selectedProjects}
+      </h2>
+      <a
+        href={localizedHref('/projects', lang)}
+        class="font-mono text-xs text-ink-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+      >
+        {t.home.viewAll} →
+      </a>
+    </div>
+
+    <ul class="divide-y divide-border border-y border-border">
+      {featuredProjects.map((project) => (
+        <li class="py-5">
+          <a
+            href={localizedHref(`/projects/${project.data.slugKey}`, lang)}
+            class="group flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"
+          >
+            <div class="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-start">
+              {project.data.cover && (
+                <div class="w-full shrink-0 overflow-hidden rounded-[2px] border border-border bg-surface sm:w-36">
+                  <img
+                    src={project.data.cover}
+                    alt={project.data.title}
+                    class="aspect-video w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div class="min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-accent">
+                    {project.data.title}
+                  </h3>
+                  {project.data.status === 'in-development' && (
+                    <span class="rounded-[2px] border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-ink-secondary">
+                      {t.projects.status['in-development']}
+                    </span>
+                  )}
+                  {project.data.award && (
+                    <span class="rounded-[2px] border border-accent/40 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-accent">
+                      {project.data.award}
+                    </span>
+                  )}
+                </div>
+                <p class="max-w-[58ch] text-sm leading-relaxed text-ink-secondary">
+                  {project.data.description}
+                </p>
+                {project.data.techStack.length > 0 && (
+                  <p class="pt-0.5 font-mono text-xs text-ink-muted">
+                    {project.data.techStack.join(' · ')}
+                  </p>
+                )}
+              </div>
+            </div>
+            <time
+              datetime={project.data.pubDate.toISOString()}
+              class="shrink-0 font-mono text-xs text-ink-muted"
+            >
+              {formatMonthYear(project.data.pubDate, lang)}
+            </time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Modding Showcase -->
+  <section aria-labelledby="modding-title" class="border-t border-border py-12 sm:py-16">
+    <div class="mb-3 flex items-baseline justify-between gap-4">
+      <h2 id="modding-title" class="text-xl font-semibold tracking-[-0.015em] text-ink">
+        {t.home.moddingTitle}
+      </h2>
+      <a
+        href={localizedHref('/mods', lang)}
+        class="font-mono text-xs text-ink-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+      >
+        {t.home.viewAll} →
+      </a>
+    </div>
+    <p class="mb-6 max-w-[60ch] text-sm leading-relaxed text-ink-secondary">
+      {t.home.moddingLead}
+    </p>
+
+    <dl class="mb-8 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
+      <div class="bg-surface px-4 py-3.5">
+        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
+          {SITE.stats.nexusUniqueDownloads}
+        </dd>
+        <dt class="mt-0.5 text-[11px] leading-snug text-ink-muted">{t.home.statUnique}</dt>
+      </div>
+      <div class="bg-surface px-4 py-3.5">
+        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
+          {SITE.stats.nexusTotalDownloads}
+        </dd>
+        <dt class="mt-0.5 text-[11px] leading-snug text-ink-muted">{t.home.statTotal}</dt>
+      </div>
+      <div class="bg-surface px-4 py-3.5">
+        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
+          {SITE.stats.bannerlordMods}
+        </dd>
+        <dt class="mt-0.5 text-[11px] leading-snug text-ink-muted">{t.home.statBannerlord}</dt>
+      </div>
+      <div class="bg-surface px-4 py-3.5">
+        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
+          {SITE.stats.minecraftMods}
+        </dd>
+        <dt class="mt-0.5 text-[11px] leading-snug text-ink-muted">{t.home.statMinecraft}</dt>
+      </div>
+    </dl>
+
+    <ul class="divide-y divide-border border-y border-border">
+      {featuredMods.map((mod) => (
+        <li class="py-4">
+          <a
+            href={localizedHref(`/mods/${mod.data.slugKey}`, lang)}
+            class="group flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+          >
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-accent">
+                  {mod.data.title}
+                </h3>
+                <span class="font-mono text-[11px] text-ink-muted">
+                  {t.mods.gameLabels[mod.data.game]}
+                </span>
+              </div>
+              <p class="max-w-[58ch] text-sm leading-relaxed text-ink-secondary">
+                {mod.data.description}
+              </p>
+            </div>
+            {mod.data.downloads && (
+              <span class="shrink-0 font-mono text-xs text-ink-muted tabular-nums">
+                {mod.data.downloads} {t.mods.downloads}
+              </span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ACM Gazi Yelken & Community -->
+  <section aria-labelledby="community-title" class="border-t border-border py-12 sm:py-16">
+    <h2 id="community-title" class="text-xl font-semibold tracking-[-0.015em] text-ink">
+      {t.home.communityTitle}
+    </h2>
+    <p class="mt-4 max-w-[65ch] text-sm leading-[1.7] text-ink-secondary sm:text-[0.95rem]">
+      {t.home.communityBody}
+    </p>
+    <p class="mt-4">
+      <a
+        href={SITE.ayazjam}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono text-xs text-accent underline decoration-border underline-offset-4 transition-colors duration-150 hover:decoration-accent"
+      >
+        {t.home.communityLink} ↗
+      </a>
+    </p>
+  </section>
+
+  <!-- Latest Devlogs -->
+  <section aria-labelledby="latest-posts-title" class="border-t border-border py-12 sm:py-16">
+    <div class="mb-6 flex items-baseline justify-between gap-4">
+      <h2
+        id="latest-posts-title"
+        class="text-xl font-semibold tracking-[-0.015em] text-ink"
+      >
+        {t.home.latestPosts}
+      </h2>
+      <a
+        href={localizedHref('/blog', lang)}
+        class="font-mono text-xs text-ink-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+      >
+        {t.home.viewAll} →
+      </a>
+    </div>
+
+    <ul class="divide-y divide-border border-y border-border">
+      {latestPosts.map((post) => (
+        <li class="py-5">
+          <a
+            href={localizedHref(`/blog/${post.data.slugKey}`, lang)}
+            class="group flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+          >
+            <div class="space-y-1">
+              <h3 class="text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-accent">
+                {post.data.title}
+              </h3>
+              <p class="max-w-[60ch] text-sm leading-relaxed text-ink-secondary">
+                {post.data.description}
+              </p>
+            </div>
+            <time
+              datetime={post.data.pubDate.toISOString()}
+              class="shrink-0 font-mono text-xs text-ink-muted"
+            >
+              {formatDate(post.data.pubDate, lang)}
+            </time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

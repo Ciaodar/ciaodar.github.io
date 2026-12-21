@@ -1,0 +1,139 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '@/config/site';
+import { UI, localizedHref, type Locale } from '@/i18n/ui';
+import { formatMonthYear } from '@/utils/format';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  pubDate: Date;
+  game: 'bannerlord' | 'minecraft' | 'subnautica';
+  loaders?: string[];
+  downloads?: string;
+  endorsements?: number;
+  repoUrl?: string;
+  modUrl?: string;
+  cover?: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  pubDate,
+  game,
+  loaders = [],
+  downloads,
+  endorsements,
+  repoUrl,
+  modUrl,
+  cover,
+} = Astro.props;
+const t = UI[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} — ${SITE.name}`}
+  description={description}
+  ogImage={cover}
+  mainClass="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-8 sm:py-14"
+>
+  <nav aria-label={t.breadcrumbLabel} class="mb-8">
+    <a
+      href={localizedHref('/mods', lang)}
+      class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors duration-150 hover:text-accent"
+    >
+      <span aria-hidden="true">←</span>
+      {t.mods.backToAll}
+    </a>
+  </nav>
+
+  <article>
+    <header class="mb-10 border-b border-border pb-8">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
+          <span>{t.mods.gameLabels[game]}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={pubDate.toISOString()}>{formatMonthYear(pubDate, lang)}</time>
+        </div>
+
+        {(modUrl || repoUrl) && (
+          <div class="flex flex-wrap items-center gap-2">
+            {modUrl && (
+              <a
+                href={modUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center rounded-[2px] bg-primary px-3 py-1.5 text-xs font-medium text-on-primary transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
+              >
+                {t.mods.viewOnNexus} ↗
+              </a>
+            )}
+            {repoUrl && (
+              <a
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center rounded-[2px] border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-[border-color,transform] duration-150 hover:border-border-strong active:scale-[0.98]"
+              >
+                {t.mods.sourceCode} ↗
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+        {title}
+      </h1>
+
+      <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-secondary">
+        {description}
+      </p>
+
+      {(downloads || typeof endorsements === 'number') && (
+        <div class="mt-5 flex flex-wrap items-center gap-4 font-mono text-xs text-ink-muted tabular-nums">
+          {downloads && (
+            <span>
+              <strong class="font-semibold text-ink">{downloads}</strong> {t.mods.downloads}
+            </span>
+          )}
+          {typeof endorsements === 'number' && (
+            <span>
+              <strong class="font-semibold text-ink">{endorsements}</strong>{' '}
+              {endorsements === 1 ? t.mods.endorsement : t.mods.endorsements}
+            </span>
+          )}
+        </div>
+      )}
+
+      {loaders.length > 0 && (
+        <ul aria-label={t.mods.loadersLabel} class="mt-5 flex flex-wrap gap-2">
+          {loaders.map((loader) => (
+            <li class="rounded-[2px] border border-border bg-surface-muted px-2 py-0.5 font-mono text-xs text-ink-secondary">
+              {loader}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {cover && (
+        <figure class="mt-8 overflow-hidden rounded-[2px] border border-border bg-surface">
+          <img
+            src={cover}
+            alt={title}
+            class="h-auto w-full object-cover"
+            loading="eager"
+          />
+        </figure>
+      )}
+    </header>
+
+    <div class="prose editorial-prose max-w-none">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

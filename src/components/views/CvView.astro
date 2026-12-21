@@ -1,0 +1,259 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+import { CV_DATA } from '@/data/cv';
+import { UI, localizedHref, type Locale } from '@/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const cv = CV_DATA[lang];
+const altLang: Locale = lang === 'en' ? 'tr' : 'en';
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.cv.pageTitle}
+  description={t.cv.pageDescription}
+  mainClass="mx-auto w-full max-w-[820px] flex-1 px-4 py-8 sm:px-6 sm:py-12 print:m-0 print:max-w-none print:p-0"
+>
+  <!-- Web-only print utility bar -->
+  <div class="mb-6 flex flex-col gap-3 border border-border bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
+    <p class="text-xs leading-relaxed text-ink-muted">
+      {t.cv.printHint}
+    </p>
+    <div class="flex shrink-0 flex-wrap items-center gap-2">
+      <a
+        href={localizedHref('/cv', altLang)}
+        class="inline-flex min-h-[34px] items-center rounded-[2px] border border-border bg-bg px-3 py-1.5 font-mono text-xs text-ink transition-colors duration-150 hover:border-border-strong"
+      >
+        {t.cv.altLangLabel}
+      </a>
+      <button
+        type="button"
+        onclick="window.print()"
+        aria-label={t.cv.printButton}
+        class="inline-flex min-h-[34px] cursor-pointer items-center justify-center rounded-[2px] bg-primary px-4 py-1.5 text-xs font-medium text-on-primary transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
+      >
+        {t.cv.printButton}
+      </button>
+    </div>
+  </div>
+
+  <!-- ATS-Compliant Single-Column Semantic CV Document -->
+  <article
+    aria-label={t.cv.pageTitle}
+    class="cv-document border border-border bg-surface px-6 py-8 text-ink sm:px-11 sm:py-11 print:border-0 print:p-0"
+  >
+    <header class="border-b border-border-strong pb-3.5 print:pb-2.5">
+      <h1 class="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl print:text-[19pt]">
+        {SITE.fullName}
+      </h1>
+      <p class="mt-0.5 text-sm font-medium text-ink-secondary print:text-[10.5pt] print:text-black">
+        {cv.role}
+      </p>
+      <p class="mt-2 text-xs leading-relaxed text-ink-muted print:text-[8.5pt] print:text-zinc-800">
+        {cv.location} |{' '}
+        <a href={`mailto:${SITE.email}`} class="hover:text-accent hover:underline">
+          {SITE.email}
+        </a>{' '}
+        | {SITE.phone} |{' '}
+        <a href={SITE.linkedin} class="hover:text-accent hover:underline">
+          linkedin.com/in/ciaodar
+        </a>{' '}
+        |{' '}
+        <a href={SITE.github} class="hover:text-accent hover:underline">
+          github.com/ciaodar
+        </a>{' '}
+        |{' '}
+        <a href={SITE.itch} class="hover:text-accent hover:underline">
+          ciaodar.itch.io
+        </a>{' '}
+        |{' '}
+        <a href={SITE.nexusmods} class="hover:text-accent hover:underline">
+          nexusmods.com/profile/ciaodar/mods
+        </a>{' '}
+        |{' '}
+        <a href={SITE.website} class="hover:text-accent hover:underline">
+          ciaodar.github.io
+        </a>
+      </p>
+    </header>
+
+    <!-- Summary -->
+    <section class="mt-5 print:mt-3.5">
+      <h2 class="border-b border-border pb-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink print:border-zinc-900 print:text-[9.5pt]">
+        {t.cv.sections.summary}
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-ink-secondary print:mt-1.5 print:text-[9pt] print:leading-[1.4] print:text-black">
+        {cv.summary}
+      </p>
+    </section>
+
+    <!-- Experience -->
+    <section class="mt-5 print:mt-3.5">
+      <h2 class="border-b border-border pb-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink print:border-zinc-900 print:text-[9.5pt]">
+        {t.cv.sections.experience}
+      </h2>
+      <div class="mt-2.5 space-y-3 print:mt-1.5 print:space-y-2">
+        {cv.experience.map((job) => (
+          <article>
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+              <h3 class="text-sm font-semibold text-ink print:text-[9.5pt]">
+                {job.role} — {job.company}
+                {job.location && (
+                  <span class="font-normal text-ink-muted print:text-zinc-800"> | {job.location}</span>
+                )}
+              </h3>
+              <p class="shrink-0 font-mono text-xs text-ink-muted print:font-sans print:text-[8.5pt] print:text-zinc-800">
+                <time>{job.period}</time>
+              </p>
+            </div>
+            <ul class="mt-1 list-disc space-y-0.5 pl-5 text-sm leading-relaxed text-ink-secondary print:text-[9pt] print:leading-[1.35] print:text-black">
+              {job.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="mt-5 print:mt-3.5">
+      <h2 class="border-b border-border pb-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink print:border-zinc-900 print:text-[9.5pt]">
+        {t.cv.sections.education}
+      </h2>
+      <div class="mt-2 flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between print:mt-1.5">
+        <div>
+          <h3 class="text-sm font-semibold text-ink print:text-[9.5pt]">
+            {cv.education.school} — {cv.education.degree}
+          </h3>
+          <p class="text-xs text-ink-muted print:text-[8.5pt] print:text-zinc-800">
+            {cv.education.location}
+          </p>
+        </div>
+        <p class="shrink-0 font-mono text-xs text-ink-muted print:font-sans print:text-[8.5pt] print:text-zinc-800">
+          <time>{cv.education.period}</time>
+        </p>
+      </div>
+    </section>
+
+    <!-- Selected Projects & Modding -->
+    <section class="mt-5 print:mt-3.5">
+      <h2 class="border-b border-border pb-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink print:border-zinc-900 print:text-[9.5pt]">
+        {t.cv.sections.projects}
+      </h2>
+      <div class="mt-2.5 space-y-3 print:mt-1.5 print:space-y-2">
+        {cv.projects.map((project) => (
+          <article>
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <h3 class="text-sm font-semibold text-ink print:text-[9.5pt]">
+                {project.url ? (
+                  <a href={project.url} class="hover:text-accent hover:underline">
+                    {project.name}
+                  </a>
+                ) : (
+                  project.name
+                )}
+              </h3>
+              <p class="shrink-0 font-mono text-[11px] text-ink-muted print:font-sans print:text-[8pt] print:text-zinc-800">
+                {project.meta}
+              </p>
+            </div>
+            <ul class="mt-1 list-disc space-y-0.5 pl-5 text-sm leading-relaxed text-ink-secondary print:text-[9pt] print:leading-[1.35] print:text-black">
+              {project.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Technical Skills (Plain text rows — ATS compliant) -->
+    <section class="mt-5 print:mt-3.5">
+      <h2 class="border-b border-border pb-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink print:border-zinc-900 print:text-[9.5pt]">
+        {t.cv.sections.skills}
+      </h2>
+      <ul class="mt-2 space-y-1 text-sm leading-relaxed text-ink-secondary print:mt-1.5 print:space-y-0.5 print:text-[9pt] print:leading-[1.35] print:text-black">
+        {cv.skills.map((group) => (
+          <li>
+            <strong class="font-semibold text-ink print:text-black">{group.label}:</strong>{' '}
+            {group.items}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Awards -->
+    <section class="mt-5 print:mt-3.5">
+      <h2 class="border-b border-border pb-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink print:border-zinc-900 print:text-[9.5pt]">
+        {t.cv.sections.awards}
+      </h2>
+      <ul class="mt-2 space-y-1 text-sm text-ink-secondary print:mt-1.5 print:text-[9pt] print:text-black">
+        {cv.awards.map((award) => (
+          <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
+            <span>
+              <strong class="font-semibold text-ink print:text-black">{award.title}</strong> —{' '}
+              {award.detail}
+            </span>
+            <time class="font-mono text-xs text-ink-muted print:font-sans print:text-[8.5pt] print:text-zinc-800">
+              {award.year}
+            </time>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Certifications -->
+    <section class="mt-5 print:mt-3.5">
+      <h2 class="border-b border-border pb-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink print:border-zinc-900 print:text-[9.5pt]">
+        {t.cv.sections.certifications}
+      </h2>
+      <ul class="mt-2 space-y-1 text-sm text-ink-secondary print:mt-1.5 print:space-y-0.5 print:text-[9pt] print:text-black">
+        {cv.certifications.map((cert) => (
+          <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
+            <span>
+              <strong class="font-semibold text-ink print:text-black">{cert.title}</strong> —{' '}
+              {cert.issuer}
+            </span>
+            <time class="font-mono text-xs text-ink-muted print:font-sans print:text-[8.5pt] print:text-zinc-800">
+              {cert.date}
+            </time>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Leadership & Volunteering -->
+    <section class="mt-5 print:mt-3.5">
+      <h2 class="border-b border-border pb-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink print:border-zinc-900 print:text-[9.5pt]">
+        {t.cv.sections.volunteering}
+      </h2>
+      <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-secondary print:mt-1.5 print:space-y-1 print:text-[9pt] print:leading-[1.35] print:text-black">
+        {cv.volunteering.map((item) => (
+          <li>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
+              <span>
+                <strong class="font-semibold text-ink print:text-black">{item.role}</strong> |{' '}
+                {item.organization}
+              </span>
+              <time class="shrink-0 font-mono text-xs text-ink-muted print:font-sans print:text-[8.5pt] print:text-zinc-800">
+                {item.period}
+              </time>
+            </div>
+            {item.detail && (
+              <p class="mt-0.5 text-xs text-ink-muted print:text-[8.5pt] print:text-zinc-800">
+                {item.detail}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</BaseLayout>

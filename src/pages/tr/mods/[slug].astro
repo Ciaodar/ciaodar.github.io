@@ -1,0 +1,35 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ModLayout from '@/layouts/ModLayout.astro';
+
+export async function getStaticPaths() {
+  const mods = await getCollection('mods', ({ data }) => data.lang === 'tr');
+  return mods.map((mod) => ({
+    params: { slug: mod.data.slugKey },
+    props: { mod },
+  }));
+}
+
+interface Props {
+  mod: CollectionEntry<'mods'>;
+}
+
+const { mod } = Astro.props;
+const { Content } = await render(mod);
+---
+
+<ModLayout
+  lang="tr"
+  title={mod.data.title}
+  description={mod.data.description}
+  pubDate={mod.data.pubDate}
+  game={mod.data.game}
+  loaders={mod.data.loaders}
+  downloads={mod.data.downloads}
+  endorsements={mod.data.endorsements}
+  repoUrl={mod.data.repoUrl}
+  modUrl={mod.data.modUrl}
+  cover={mod.data.cover}
+>
+  <Content />
+</ModLayout>
