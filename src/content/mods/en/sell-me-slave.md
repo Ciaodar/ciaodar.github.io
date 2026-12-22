@@ -23,7 +23,7 @@ Sell Me Slave adds an illegal prisoner-purchasing loop to Mount & Blade II: Bann
 
 ## Mechanics
 
-- **Transit & escape risk**: Purchased noble lords do not teleport—they travel to your party over configurable hours and may attempt to escape along the way.
+- **Transit & escape risk**: Purchased noble lords do not teleport; they travel to your party over configurable hours and may attempt to escape along the way.
 - **Crime consequences**: Buying prisoners grants Roguery XP while raising your Crime Rating with the local faction.
 - **Dynamic pricing & MCM**: Costs scale with tier, skills, and gear. Optional MCM bridge exposes transit time, escape chance, price multipliers, and crime penalty.
 - **Bilingual UI**: Ships with full English and Turkish localization.

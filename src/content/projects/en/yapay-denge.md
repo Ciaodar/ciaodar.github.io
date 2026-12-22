@@ -12,14 +12,14 @@ techStack:
   - RAG
   - JSON
 repoUrl: "https://github.com/Ciaodar/YapayDenge"
-cover: "/images/projects/yapay-denge.png"
+cover: "/images/projects/yapay-denge.webp"
 featured: true
 order: 2
 lang: en
 slugKey: yapay-denge
 ---
 
-YapayDenge (Artificial Balance) is a country-management serious game built as my Computer Engineering graduation project. Players keep three pillars—Economy, Environment, and Society—between 0 and 100 without letting any pillar collapse or letting their combined score exceed 170.
+YapayDenge (Artificial Balance) is a country-management serious game built as my Computer Engineering graduation project. Players keep three pillars (Economy, Environment, and Society) between 0 and 100 without letting any pillar collapse or letting their combined score exceed 170.
 
 ## Architecture
 

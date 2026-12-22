@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import ProjectArtwork from '@/components/ui/ProjectArtwork.astro';
 import { SITE } from '@/config/site';
 import { UI, localizedHref, type Locale } from '@/i18n/ui';
-import { formatMonthYear } from '@/utils/format';
 
 interface Props {
   lang: Locale;
@@ -16,20 +17,41 @@ const allMods = (
   await getCollection('mods', ({ data }) => data.lang === lang)
 ).sort((a, b) => a.data.order - b.data.order || b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const groups = [
+const groups: {
+  id: string;
+  code: string;
+  title: string;
+  icon: IconName;
+  platformUrl?: string;
+  platformName?: string;
+  platformIcon?: IconName;
+  items: typeof allMods;
+}[] = [
   {
     id: 'bannerlord',
+    code: 'MOD.01',
     title: t.mods.sectionBannerlord,
+    icon: 'bannerlord',
+    platformUrl: SITE.nexusmods,
+    platformName: 'NexusMods Profile',
+    platformIcon: 'nexus',
     items: allMods.filter((m) => m.data.game === 'bannerlord'),
   },
   {
     id: 'minecraft',
+    code: 'MOD.02',
     title: t.mods.sectionMinecraft,
+    icon: 'minecraft',
+    platformUrl: SITE.curseforge,
+    platformName: 'CurseForge Profile',
+    platformIcon: 'curseforge',
     items: allMods.filter((m) => m.data.game === 'minecraft'),
   },
   {
     id: 'subnautica',
+    code: 'MOD.03',
     title: t.mods.sectionSubnautica,
+    icon: 'cog',
     items: allMods.filter((m) => m.data.game === 'subnautica'),
   },
 ];
@@ -37,146 +59,186 @@ const groups = [
 
 <BaseLayout
   lang={lang}
-  title={`${t.mods.title} — ${SITE.name}`}
+  title={`${t.mods.title} | ${SITE.name}`}
   description={t.mods.description}
 >
-  <header class="mb-10 border-b border-border pb-8">
-    <h1 class="text-[clamp(1.75rem,3vw,2.25rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+  <header class="mb-12 border-b-[1.5px] border-border pb-8">
+    <p class="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-accent">
+      NEXUSMODS · CURSEFORGE · GITHUB
+    </p>
+    <h1 class="mt-1 font-display text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink">
       {t.mods.title}
     </h1>
-    <p class="mt-3 max-w-[62ch] text-base text-ink-secondary">
+    <p class="mt-3 max-w-[64ch] text-base text-ink-secondary">
       {t.mods.lead}
     </p>
 
-    <dl class="mt-6 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
-      <div class="bg-surface px-4 py-3">
-        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
+    <dl class="mt-6 grid grid-cols-2 gap-[1.5px] border-[1.5px] border-border bg-border lg:grid-cols-4">
+      <div class="bg-surface-paper p-4">
+        <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">{t.home.statCombined}</dt>
+        <dd class="mt-1 font-display text-2xl font-extrabold text-ink tabular-nums">
+          {SITE.stats.combinedDownloads}
+        </dd>
+      </div>
+      <div class="bg-surface-paper p-4">
+        <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">{t.home.statNexus}</dt>
+        <dd class="mt-1 font-display text-2xl font-extrabold text-ink tabular-nums">
           {SITE.stats.nexusUniqueDownloads}
         </dd>
-        <dt class="mt-0.5 text-[11px] text-ink-muted">{t.home.statUnique}</dt>
       </div>
-      <div class="bg-surface px-4 py-3">
-        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
-          {SITE.stats.nexusTotalDownloads}
+      <div class="bg-surface-paper p-4">
+        <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">{t.home.statCurseforge}</dt>
+        <dd class="mt-1 font-display text-2xl font-extrabold text-ink tabular-nums">
+          {SITE.stats.curseforgeDownloads}
         </dd>
-        <dt class="mt-0.5 text-[11px] text-ink-muted">{t.home.statTotal}</dt>
       </div>
-      <div class="bg-surface px-4 py-3">
-        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
-          {SITE.stats.bannerlordMods}
+      <div class="bg-surface-paper p-4">
+        <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">{t.home.statProjects}</dt>
+        <dd class="mt-1 font-display text-2xl font-extrabold text-ink tabular-nums">
+          {allMods.length}
         </dd>
-        <dt class="mt-0.5 text-[11px] text-ink-muted">{t.home.statBannerlord}</dt>
-      </div>
-      <div class="bg-surface px-4 py-3">
-        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
-          {SITE.stats.minecraftMods}
-        </dd>
-        <dt class="mt-0.5 text-[11px] text-ink-muted">{t.home.statMinecraft}</dt>
       </div>
     </dl>
 
-    <nav aria-label={t.mods.title} class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
-      <a
-        href="#bannerlord"
-        class="rounded-[2px] border border-border bg-surface px-2.5 py-1 text-ink-secondary transition-colors duration-150 hover:border-border-strong hover:text-ink"
-      >
+    <nav aria-label={t.mods.title} class="mt-6 flex flex-wrap gap-2 font-mono text-xs">
+      <a href="#bannerlord" class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold">
+        <Icon name="bannerlord" class="h-3.5 w-3.5 text-accent" />
         {t.mods.jumpBannerlord}
       </a>
-      <a
-        href="#minecraft"
-        class="rounded-[2px] border border-border bg-surface px-2.5 py-1 text-ink-secondary transition-colors duration-150 hover:border-border-strong hover:text-ink"
-      >
+      <a href="#minecraft" class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold">
+        <Icon name="minecraft" class="h-3.5 w-3.5 text-accent" />
         {t.mods.jumpMinecraft}
       </a>
-      <a
-        href="#subnautica"
-        class="rounded-[2px] border border-border bg-surface px-2.5 py-1 text-ink-secondary transition-colors duration-150 hover:border-border-strong hover:text-ink"
-      >
+      <a href="#subnautica" class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold">
+        <Icon name="cog" class="h-3.5 w-3.5 text-accent" />
         {t.mods.jumpSubnautica}
       </a>
     </nav>
   </header>
 
-  <div class="space-y-14">
+  <div class="space-y-16">
     {groups.map((group) => (
-      <section id={group.id} aria-labelledby={`heading-${group.id}`} class="scroll-mt-6">
-        <h2
-          id={`heading-${group.id}`}
-          class="mb-4 border-b border-border-strong pb-2 text-lg font-semibold tracking-[-0.015em] text-ink"
-        >
-          {group.title}
-        </h2>
-        <ul class="divide-y divide-border border-b border-border">
-          {group.items.map((mod) => (
-            <li class="py-5">
-              <article class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-                <div class="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-start">
-                  {mod.data.cover && (
-                    <a
-                      href={localizedHref(`/mods/${mod.data.slugKey}`, lang)}
-                      class="w-full shrink-0 overflow-hidden rounded-[2px] border border-border bg-surface sm:w-28"
-                    >
-                      <img
-                        src={mod.data.cover}
-                        alt={mod.data.title}
-                        class="aspect-video w-full object-cover"
-                        loading="lazy"
-                      />
-                    </a>
-                  )}
-                  <div class="min-w-0 space-y-1.5">
-                    <h3 class="text-lg font-semibold tracking-[-0.01em] text-ink">
+      <section id={group.id} aria-labelledby={`heading-${group.id}`} class="scroll-mt-24">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b-[1.5px] border-border pb-3">
+          <div class="flex items-center gap-3">
+            <span class="border border-border bg-primary px-2 py-0.5 font-mono text-[11px] font-semibold text-on-primary">
+              {group.code}
+            </span>
+            <h2
+              id={`heading-${group.id}`}
+              class="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink"
+            >
+              {group.title}
+            </h2>
+          </div>
+
+          {group.platformUrl && group.platformIcon && (
+            <a
+              href={group.platformUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs font-semibold"
+            >
+              <Icon name={group.platformIcon} class="h-3.5 w-3.5 text-accent" />
+              {group.platformName} ↗
+            </a>
+          )}
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {group.items.map((mod) => {
+            const isCurse = mod.data.modUrl?.includes('curseforge.com');
+            const isNexus = mod.data.modUrl?.includes('nexusmods.com');
+            return (
+              <article class="plate-interactive group flex flex-col overflow-hidden">
+                <a href={localizedHref(`/mods/${mod.data.slugKey}`, lang)} class="block">
+                  <ProjectArtwork
+                    cover={mod.data.cover}
+                    title={mod.data.title}
+                    slugKey={mod.data.slugKey}
+                    stamp={mod.data.downloads ? `${mod.data.downloads} ${t.mods.downloads}` : t.mods.gameLabels[mod.data.game]}
+                  />
+                </a>
+
+                <div class="flex flex-1 flex-col justify-between bg-surface-paper p-5">
+                  <div>
+                    <h3 class="font-display text-lg font-bold tracking-tight text-ink">
                       <a
                         href={localizedHref(`/mods/${mod.data.slugKey}`, lang)}
-                        class="transition-colors duration-150 hover:text-accent"
+                        class="hover:text-accent"
                       >
                         {mod.data.title}
                       </a>
                     </h3>
-                    <p class="max-w-[60ch] text-sm leading-relaxed text-ink-secondary">
+
+                    <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
                       {mod.data.description}
                     </p>
+                  </div>
+
+                  <div class="mt-4 space-y-3 border-t border-border-subtle pt-3.5">
                     {mod.data.loaders.length > 0 && (
-                      <ul aria-label={t.mods.loadersLabel} class="flex flex-wrap gap-1.5 pt-1">
-                        {mod.data.loaders.map((loader) => (
-                          <li class="rounded-[2px] border border-border bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
+                      <ul aria-label={t.mods.loadersLabel} class="flex flex-wrap gap-1.5">
+                        {mod.data.loaders.slice(0, 4).map((loader) => (
+                          <li class="border border-border-subtle bg-bg px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
                             {loader}
                           </li>
                         ))}
                       </ul>
                     )}
+
+                    <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                      <div class="flex items-center gap-3 tabular-nums">
+                        {typeof mod.data.endorsements === 'number' ? (
+                          <span class="inline-flex items-center gap-1 text-ink-muted">
+                            <Icon name="star" class="h-3.5 w-3.5 text-accent" />
+                            {mod.data.endorsements}{' '}
+                            {mod.data.endorsements === 1 ? t.mods.endorsement : t.mods.endorsements}
+                          </span>
+                        ) : (
+                          <a
+                            href={localizedHref(`/mods/${mod.data.slugKey}`, lang)}
+                            class="inline-flex items-center gap-1 font-semibold uppercase text-ink hover:text-accent"
+                          >
+                            {t.mods.inspect}
+                            <Icon name="arrow-right" class="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+
+                      <div class="flex items-center gap-1.5">
+                        {mod.data.modUrl && (
+                          <a
+                            href={mod.data.modUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${mod.data.title}: ${isCurse ? t.mods.viewOnCurseforge : t.mods.viewOnNexus}`}
+                            title={isCurse ? t.mods.viewOnCurseforge : t.mods.viewOnNexus}
+                            class="inline-flex h-7 w-7 items-center justify-center border border-border bg-bg text-ink transition-colors hover:bg-accent hover:text-on-accent"
+                          >
+                            <Icon name={isCurse ? 'curseforge' : isNexus ? 'nexus' : 'external'} class="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                        {mod.data.repoUrl && (
+                          <a
+                            href={mod.data.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${mod.data.title}: ${t.mods.sourceCode}`}
+                            title={t.mods.sourceCode}
+                            class="inline-flex h-7 w-7 items-center justify-center border border-border bg-bg text-ink transition-colors hover:bg-primary hover:text-on-primary"
+                          >
+                            <Icon name="github" class="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="flex shrink-0 flex-row items-center gap-4 sm:flex-col sm:items-end sm:gap-1.5">
-                  {mod.data.downloads ? (
-                    <span class="font-mono text-xs font-medium text-ink tabular-nums">
-                      {mod.data.downloads} {t.mods.downloads}
-                    </span>
-                  ) : (
-                    <time
-                      datetime={mod.data.pubDate.toISOString()}
-                      class="font-mono text-xs text-ink-muted"
-                    >
-                      {formatMonthYear(mod.data.pubDate, lang)}
-                    </time>
-                  )}
-                  {typeof mod.data.endorsements === 'number' && (
-                    <span class="font-mono text-[11px] text-ink-muted tabular-nums">
-                      {mod.data.endorsements}{' '}
-                      {mod.data.endorsements === 1 ? t.mods.endorsement : t.mods.endorsements}
-                    </span>
-                  )}
-                  <a
-                    href={localizedHref(`/mods/${mod.data.slugKey}`, lang)}
-                    class="mt-0.5 font-mono text-xs text-accent underline decoration-border underline-offset-4 transition-colors duration-150 hover:decoration-accent"
-                  >
-                    {t.mods.inspect} →
-                  </a>
-                </div>
               </article>
-            </li>
-          ))}
-        </ul>
+            );
+          })}
+        </div>
       </section>
     ))}
   </div>

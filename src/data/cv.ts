@@ -58,7 +58,7 @@ export const CV_DATA: Record<Locale, CvData> = {
     role: 'Game Developer',
     location: 'Ankara, Turkey',
     summary:
-      'Game Developer with hands-on Unity, VR, multiplayer (Photon Fusion 2), mobile, and game jam experience across internships and shipped projects. Builds gameplay systems, Active Ragdoll physics, data-driven modding frameworks in C# (Bannerlord/Harmony) and Java (Minecraft Fabric/NeoForge), and GenAI/RAG simulation pipelines.',
+      'Game Developer with hands-on Unity, VR, multiplayer (Photon Fusion 2), mobile, and game jam experience across internships and shipped projects. Builds gameplay systems, physics-driven mechanics, data-driven modding frameworks in C# (Bannerlord/Harmony) and Java (Minecraft Fabric/NeoForge), and GenAI/RAG simulation pipelines.',
     experience: [
       {
         role: 'Intern Unity Developer',
@@ -104,7 +104,7 @@ export const CV_DATA: Record<Locale, CvData> = {
     },
     awards: [
       {
-        title: 'TeknoJam’24 — 1st Place Winner',
+        title: 'TeknoJam’24: 1st Place Winner',
         detail: 'Erciyes University IT Club Game Jam · Cranberry Nightmares',
         year: '2024',
       },
@@ -121,10 +121,10 @@ export const CV_DATA: Record<Locale, CvData> = {
       },
       {
         name: 'SkyDrop Courier',
-        meta: 'Unity (URP), C#, Active Ragdoll, UI Toolkit · In Development',
+        meta: 'Unity (URP), C#, Physics, UI Toolkit · In Development',
         bullets: [
-          'Architecting a 3D vertical multiplayer platformer featuring a root-stabilized hybrid Active Ragdoll (no FreezeRotation, Quaternion Upright PD stabilizer), ballistic Elytra gliding, and exponential altitude-slice decay economics.',
-          'Implemented proportional sweet-spot see-through TPS camera shaders and pure-code UI Toolkit menus.',
+          'Building a 3D vertical multiplayer platformer with physics-driven character movement, gliding mechanics, and a risk-reward dive economy.',
+          'Implemented see-through third-person camera shaders and code-driven UI Toolkit menus.',
         ],
       },
       {
@@ -145,11 +145,11 @@ export const CV_DATA: Record<Locale, CvData> = {
         ],
       },
       {
-        name: 'Minecraft Native Multi-Loader Mods',
-        meta: 'Java, Gradle, Fabric, NeoForge · 2026',
-        url: 'https://github.com/Ciaodar/HoldToAttack',
+        name: 'Minecraft Native Multi-Loader Mods & Modpacks (CurseForge)',
+        meta: 'Java, Gradle, Fabric, NeoForge, Forge · 2026',
+        url: 'https://www.curseforge.com/members/ciaodar/projects',
         bullets: [
-          'Built and maintained Hold To Attack, SlapCook (multi-version 1.20.1–26.3), and Venerable Knowledge using native Fabric and NeoForge toolchains without third-party compatibility layers.',
+          'Published 3 native multi-loader Minecraft mods (Hold To Attack with 2.3k+ downloads, Effect of Venerable Knowledge, SlapCook across 1.20.1-26.3) and 2 Vulkan-optimized modpacks (Beautifulkan, Vulkanic Lite) totaling 2,700+ CurseForge downloads.',
         ],
       },
       {
@@ -170,7 +170,7 @@ export const CV_DATA: Record<Locale, CvData> = {
       {
         label: 'Game Dev & Modding',
         items:
-          'Unity (URP, 2D/3D, VR, UI Toolkit), Photon Fusion 2, Active Ragdoll Physics, Babylon.js, Harmony (Bannerlord), Fabric/NeoForge/Gradle (Minecraft), Generative AI / RAG Integration',
+          'Unity (URP, 2D/3D, VR, UI Toolkit), Photon Fusion 2, Gameplay Physics, Babylon.js, Harmony (Bannerlord), Fabric/NeoForge/Gradle (Minecraft), Generative AI / RAG Integration',
       },
       {
         label: 'Databases & Messaging',
@@ -204,22 +204,22 @@ export const CV_DATA: Record<Locale, CvData> = {
     ],
     volunteering: [
       {
-        role: 'General Coordinator & Organizer',
-        organization: 'Ayaz Jam 24–25 (ACM Gazi)',
-        period: 'Sep 2024 – Present',
-        detail:
-          'Scaled the in-person game jam from 70 to 200+ active participants; led logistics and industry speaker sessions.',
-      },
-      {
-        role: 'Team Lead & Game Developer',
-        organization: 'ACM Gazi Yelken',
+        role: 'Team Captain & Game Developer',
+        organization: 'Yelken (yelken.itch.io)',
         period: '2024 – Present',
         detail:
-          'Built and led student game jam teams across Project: Catalystor, Zomlien Spaze, Intrusive Fox, Axolotl Ascension, Nonscience Gates, and Dedektif Tarek.',
+          'Captained the student game jam team across all releases on yelken.itch.io except Kader (Project: Catalystor, Zomlien Spaze, Intrusive Fox, Axolotl Ascension, Nonscience Gates, Dedektif Tarek).',
+      },
+      {
+        role: 'General Coordinator',
+        organization: 'University Game Jam (Ayaz Jam 24–25)',
+        period: 'Sep 2024 – 2025',
+        detail:
+          'Community organizing experience scaling an in-person student game jam from 70 to 200+ participants and managing logistics and speaker sessions.',
       },
       {
         role: 'Event Committee Chairman',
-        organization: 'ACM Gazi',
+        organization: 'University Student Tech Community',
         period: 'Sep 2024 – Jun 2025',
         detail: 'Organized technical events and Unity/coding workshops for university students.',
       },
@@ -239,7 +239,7 @@ export const CV_DATA: Record<Locale, CvData> = {
     role: 'Oyun Geliştirici',
     location: 'Ankara, Türkiye',
     summary:
-      'Stajlar ve yayınlanmış projeler kapsamında Unity, VR, çok oyunculu ağ (Photon Fusion 2), mobil ve game jam deneyimine sahip oyun geliştirici. Oynanış sistemleri, Active Ragdoll fiziği, C# (Bannerlord/Harmony) ve Java (Minecraft Fabric/NeoForge) ile veri güdümlü modlama ve GenAI/RAG simülasyon mimarileri geliştirir.',
+      'Stajlar ve yayınlanmış projeler kapsamında Unity, VR, çok oyunculu ağ (Photon Fusion 2), mobil ve game jam deneyimine sahip oyun geliştirici. Oynanış sistemleri, fizik tabanlı mekanikler, C# (Bannerlord/Harmony) ve Java (Minecraft Fabric/NeoForge) ile veri güdümlü modlama ve GenAI/RAG simülasyon mimarileri geliştirir.',
     experience: [
       {
         role: 'Stajyer Unity Geliştiricisi',
@@ -285,7 +285,7 @@ export const CV_DATA: Record<Locale, CvData> = {
     },
     awards: [
       {
-        title: 'TeknoJam’24 — 1.lik Ödülü',
+        title: 'TeknoJam’24: 1.lik Ödülü',
         detail: 'Erciyes Üniversitesi Bilişim Kulübü Game Jam · Cranberry Nightmares',
         year: '2024',
       },
@@ -302,10 +302,10 @@ export const CV_DATA: Record<Locale, CvData> = {
       },
       {
         name: 'SkyDrop Courier',
-        meta: 'Unity (URP), C#, Active Ragdoll, UI Toolkit · Geliştiriliyor',
+        meta: 'Unity (URP), C#, Fizik, UI Toolkit · Geliştiriliyor',
         bullets: [
-          'FreezeRotation kullanmayan Quaternion Upright PD stabilizer tabanlı hibrit Active Ragdoll fiziği, balistik Elytra süzülmesi ve üssel irtifa dilimi sönümlemeli dalış ekonomisine sahip 3B dikey platform oyunu mimarisini geliştiriyorum.',
-          'Orantılı sweet-spot see-through TPS kamera shader’ları ve saf kod UI Toolkit arayüzleri uyguladım.',
+          'Fizik tabanlı karakter hareketi, süzülme mekanikleri ve risk-ödül dalış ekonomisine sahip 3B çok oyunculu dikey platform oyunu geliştiriyorum.',
+          'Engel arkası görüş (see-through) üçüncü şahıs kamera shader’ları ve kod tabanlı UI Toolkit arayüzleri uyguladım.',
         ],
       },
       {
@@ -326,11 +326,11 @@ export const CV_DATA: Record<Locale, CvData> = {
         ],
       },
       {
-        name: 'Minecraft Native Multi-Loader Modları',
-        meta: 'Java, Gradle, Fabric, NeoForge · 2026',
-        url: 'https://github.com/Ciaodar/HoldToAttack',
+        name: 'Minecraft Native Multi-Loader Modları ve Mod Paketleri (CurseForge)',
+        meta: 'Java, Gradle, Fabric, NeoForge, Forge · 2026',
+        url: 'https://www.curseforge.com/members/ciaodar/projects',
         bullets: [
-          'Ek uyumluluk katmanı kullanmadan doğrudan resmi Fabric ve NeoForge araç zincirleriyle Hold To Attack, SlapCook (1.20.1–26.3 çoklu sürüm) ve Venerable Knowledge modlarını geliştirdim.',
+          'CurseForge üzerinde toplam 2.700+ indirmeye ulaşan 3 native multi-loader Minecraft modu (Hold To Attack: 2.3k+ indirme, Effect of Venerable Knowledge, SlapCook 1.20.1-26.3) ve 2 Vulkan optimizasyonlu mod paketi (Beautifulkan, Vulkanic Lite) yayınladım.',
         ],
       },
       {
@@ -351,7 +351,7 @@ export const CV_DATA: Record<Locale, CvData> = {
       {
         label: 'Oyun Geliştirme ve Modlama',
         items:
-          'Unity (URP, 2D/3D, VR, UI Toolkit), Photon Fusion 2, Active Ragdoll Fiziği, Babylon.js, Harmony (Bannerlord), Fabric/NeoForge/Gradle (Minecraft), GenAI / RAG Entegrasyonu',
+          'Unity (URP, 2D/3D, VR, UI Toolkit), Photon Fusion 2, Oynanış Fiziği, Babylon.js, Harmony (Bannerlord), Fabric/NeoForge/Gradle (Minecraft), GenAI / RAG Entegrasyonu',
       },
       {
         label: 'Veritabanları ve Mesajlaşma',
@@ -385,22 +385,22 @@ export const CV_DATA: Record<Locale, CvData> = {
     ],
     volunteering: [
       {
-        role: 'Genel Koordinatör ve Organizatör',
-        organization: 'Ayaz Jam 24–25 (ACM Gazi)',
-        period: 'Eyl 2024 – Günümüz',
-        detail:
-          'Fiziksel game jam katılımını 70’ten 200+ aktif katılımcıya taşıdım; lojistik ve sektör konuşmacı oturumlarını yönettim.',
-      },
-      {
-        role: 'Takım Lideri ve Oyun Geliştirici',
-        organization: 'ACM Gazi Yelken',
+        role: 'Takım Kaptanı ve Oyun Geliştirici',
+        organization: 'Yelken (yelken.itch.io)',
         period: '2024 – Günümüz',
         detail:
-          'Project: Catalystor, Zomlien Spaze, Intrusive Fox, Axolotl Ascension, Nonscience Gates ve Dedektif Tarek jam projelerinde ekip liderliği ve geliştirme yaptım.',
+          'yelken.itch.io üzerindeki Kader dışındaki tüm jam oyunlarında (Project: Catalystor, Zomlien Spaze, Intrusive Fox, Axolotl Ascension, Nonscience Gates, Dedektif Tarek) takım kaptanlığı ve geliştirme yaptım.',
+      },
+      {
+        role: 'Genel Koordinatör',
+        organization: 'Üniversite Game Jam’i (Ayaz Jam 24–25)',
+        period: 'Eyl 2024 – 2025',
+        detail:
+          'Topluluk deneyimi olarak fiziksel game jam katılımını 70’ten 200+ katılımcıya taşıma, lojistik ve konuşmacı oturumları koordinasyonu.',
       },
       {
         role: 'Etkinlik Komitesi Başkanı',
-        organization: 'ACM Gazi',
+        organization: 'Üniversite Teknoloji Topluluğu',
         period: 'Eyl 2024 – Haz 2025',
         detail: 'Üniversite öğrencileri için teknik etkinlikler ve Unity/kodlama atölyeleri düzenledim.',
       },

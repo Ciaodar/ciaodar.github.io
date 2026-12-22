@@ -10,6 +10,7 @@ techStack:
   - Jetpack Compose
   - Room DB
   - Android
+cover: "/images/projects/cc-fihrist.webp"
 featured: true
 order: 4
 lang: tr

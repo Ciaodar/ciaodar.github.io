@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE } from '@/config/site';
 import { UI, localizedHref, switchLocalePath, type Locale } from '@/i18n/ui';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
 
 interface Props {
   lang?: Locale;
@@ -18,9 +19,9 @@ const {
   title = UI[lang].siteTitle,
   description = UI[lang].siteDescription,
   ogType = 'website',
-  ogImage,
+  ogImage = '/images/brand/ciaodar-mark.webp',
   canonicalUrl,
-  mainClass = 'mx-auto w-full max-w-4xl flex-1 px-5 py-10 sm:px-8 sm:py-14',
+  mainClass = 'mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8 sm:py-14',
 } = Astro.props;
 
 const t = UI[lang];
@@ -35,12 +36,20 @@ const trUrl = Astro.site ? new URL(trHref, Astro.site).toString() : undefined;
 const resolvedOgImage =
   ogImage && Astro.site ? new URL(ogImage, Astro.site).toString() : ogImage;
 
-const navItems = [
-  { label: t.nav.home, href: localizedHref('/', lang) },
-  { label: t.nav.projects, href: localizedHref('/projects', lang) },
-  { label: t.nav.mods, href: localizedHref('/mods', lang) },
-  { label: t.nav.blog, href: localizedHref('/blog', lang) },
-  { label: t.nav.cv, href: localizedHref('/cv', lang) },
+const navItems: { label: string; href: string; icon: IconName }[] = [
+  { label: t.nav.home, href: localizedHref('/', lang), icon: 'home' },
+  { label: t.nav.projects, href: localizedHref('/projects', lang), icon: 'gamepad' },
+  { label: t.nav.mods, href: localizedHref('/mods', lang), icon: 'puzzle' },
+  { label: t.nav.blog, href: localizedHref('/blog', lang), icon: 'book' },
+  { label: t.nav.cv, href: localizedHref('/cv', lang), icon: 'file-text' },
+];
+
+const socialLinks: { name: string; href: string; icon: IconName }[] = [
+  { name: 'GitHub', href: SITE.github, icon: 'github' },
+  { name: 'LinkedIn', href: SITE.linkedin, icon: 'linkedin' },
+  { name: 'itch.io', href: SITE.itch, icon: 'itch' },
+  { name: 'NexusMods', href: SITE.nexusmods, icon: 'nexus' },
+  { name: 'CurseForge', href: SITE.curseforge, icon: 'curseforge' },
 ];
 
 function isActive(href: string): boolean {
@@ -60,6 +69,7 @@ function isActive(href: string): boolean {
     <meta name="description" content={description} />
     <meta name="author" content={SITE.fullName} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/webp" href="/images/brand/ciaodar-mark.webp" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {resolvedCanonical && <link rel="canonical" href={resolvedCanonical} />}
     {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
@@ -75,39 +85,55 @@ function isActive(href: string): boolean {
     {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
 
     <!-- Twitter / X -->
-    <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
 
-    <!-- Typography: IBM Plex Sans + JetBrains Mono (Turkish latin-ext included) -->
+    <!-- Typography: Bricolage Grotesque + Work Sans + Fira Code (Turkish latin-ext included) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fira+Code:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-primary print:hidden"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border-[1.5px] focus:border-border focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-accent print:hidden"
     >
       {t.skipToContent}
     </a>
 
-    <header class="border-b border-border bg-bg print:hidden">
-      <div class="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-4 sm:px-8">
+    <header class="sticky top-0 z-40 border-b-[1.5px] border-border bg-bg print:hidden">
+      <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-5 py-3 sm:px-8">
         <a
           href={localizedHref('/', lang)}
-          class="font-mono text-sm font-medium tracking-tight text-ink transition-colors duration-150 hover:text-accent"
+          class="group inline-flex items-center gap-2.5 text-ink"
         >
-          {SITE.name}
+          <span class="flex h-8 w-8 items-center justify-center border-[1.5px] border-border bg-plate-dark p-1">
+            <img
+              src="/images/brand/ciaodar-logo.webp"
+              alt="Ciaodar"
+              width="24"
+              height="24"
+              class="h-full w-full object-contain"
+            />
+          </span>
+          <span class="flex flex-col leading-none">
+            <span class="font-display text-sm font-bold tracking-tight text-ink group-hover:text-accent">
+              {SITE.name}
+            </span>
+            <span class="mt-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted">
+              CATALOG // {SITE.handle}
+            </span>
+          </span>
         </a>
 
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
           <nav aria-label={t.navLabel}>
-            <ul class="flex flex-wrap items-center gap-0.5 sm:gap-1">
+            <ul class="flex flex-wrap items-center gap-1">
               {navItems.map((item) => {
                 const active = isActive(item.href);
                 return (
@@ -116,13 +142,14 @@ function isActive(href: string): boolean {
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       class:list={[
-                        'inline-flex min-h-[34px] items-center rounded-[2px] px-2 py-1 text-sm transition-colors duration-150 sm:px-2.5',
+                        'inline-flex min-h-[34px] items-center gap-1.5 rounded-[2px] border-[1.5px] px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.04em] transition-colors duration-150',
                         active
-                          ? 'bg-surface-muted font-semibold text-ink'
-                          : 'text-ink-secondary hover:bg-surface-muted/70 hover:text-ink',
+                          ? 'border-border bg-primary text-on-primary'
+                          : 'border-transparent text-ink hover:border-border hover:bg-surface-paper',
                       ]}
                     >
-                      {item.label}
+                      <Icon name={item.icon} class="h-3.5 w-3.5 shrink-0" />
+                      <span>{item.label}</span>
                     </a>
                   </li>
                 );
@@ -133,28 +160,27 @@ function isActive(href: string): boolean {
           <div
             role="group"
             aria-label={t.langSwitchLabel}
-            class="flex items-center border-l border-border pl-3 font-mono text-xs"
+            class="inline-flex border-[1.5px] border-border bg-surface-paper font-mono text-[11px]"
           >
             <a
               href={enHref}
               aria-current={lang === 'en' ? 'true' : undefined}
               class:list={[
-                'rounded-[2px] px-1.5 py-1 transition-colors duration-150',
+                'px-2 py-1 transition-colors duration-150',
                 lang === 'en'
-                  ? 'font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4'
+                  ? 'bg-accent font-semibold text-on-accent'
                   : 'text-ink-muted hover:text-ink',
               ]}
             >
               EN
             </a>
-            <span aria-hidden="true" class="px-0.5 text-border">/</span>
             <a
               href={trHref}
               aria-current={lang === 'tr' ? 'true' : undefined}
               class:list={[
-                'rounded-[2px] px-1.5 py-1 transition-colors duration-150',
+                'border-l-[1.5px] border-border px-2 py-1 transition-colors duration-150',
                 lang === 'tr'
-                  ? 'font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4'
+                  ? 'bg-accent font-semibold text-on-accent'
                   : 'text-ink-muted hover:text-ink',
               ]}
             >
@@ -169,45 +195,46 @@ function isActive(href: string): boolean {
       <slot />
     </main>
 
-    <footer class="border-t border-border bg-bg print:hidden">
-      <div class="mx-auto flex w-full max-w-4xl flex-col gap-3 px-5 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p class="tabular-nums">© {new Date().getFullYear()} {SITE.fullName}</p>
-        <div class="flex flex-wrap items-center gap-4 font-mono">
-          <a href={localizedHref('/cv', lang)} class="transition-colors duration-150 hover:text-ink">
+    <footer class="mt-14 border-t-[1.5px] border-border bg-surface-muted print:hidden">
+      <div class="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div class="flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center border-[1.5px] border-border bg-plate-dark p-1">
+            <img
+              src="/images/brand/ciaodar-logo.webp"
+              alt="Ciaodar"
+              width="24"
+              height="24"
+              loading="lazy"
+              class="h-full w-full object-contain"
+            />
+          </span>
+          <div class="text-xs">
+            <p class="font-display font-bold text-ink tabular-nums">
+              © {new Date().getFullYear()} {SITE.fullName}
+            </p>
+            <p class="font-mono text-[11px] text-ink-muted">{t.footer.builtWith}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <a
+            href={localizedHref('/cv', lang)}
+            class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-3 py-1.5 font-medium"
+          >
+            <Icon name="file-text" class="h-3.5 w-3.5" />
             {t.footer.atsCv}
           </a>
-          <a
-            href={SITE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors duration-150 hover:text-ink"
-          >
-            GitHub
-          </a>
-          <a
-            href={SITE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors duration-150 hover:text-ink"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={SITE.itch}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors duration-150 hover:text-ink"
-          >
-            itch.io
-          </a>
-          <a
-            href={SITE.nexusmods}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors duration-150 hover:text-ink"
-          >
-            NexusMods
-          </a>
+          {socialLinks.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-3 py-1.5 font-medium"
+            >
+              <Icon name={social.icon} class="h-3.5 w-3.5" />
+              <span>{social.name}</span>
+            </a>
+          ))}
         </div>
       </div>
     </footer>

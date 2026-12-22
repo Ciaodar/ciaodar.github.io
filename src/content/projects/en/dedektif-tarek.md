@@ -5,16 +5,17 @@ pubDate: 2024-11-15
 category: jam
 status: released
 jam: "OstimTech Game Jam"
-role: "Game Developer"
-team: "ACM Gazi Yelken"
+role: "Team Captain & Game Developer"
+team: "Yelken"
 techStack:
   - Unity
   - C#
 repoUrl: "https://github.com/DuhanDemirGameDev/OTJ-ACMGaziYelken-OneShot"
 liveUrl: "https://duhan-demir.itch.io/dedektif-tarek"
+cover: "/images/projects/dedektif-tarek.gif"
 order: 10
 lang: en
 slugKey: dedektif-tarek
 ---
 
-Developed in 48 hours for **OstimTech Game Jam** with ACM Gazi Yelken. Detective Tarek has to frame a single shot that proves what happened at the crime scene.
+Developed in 48 hours for **OstimTech Game Jam** with Yelken. Detective Tarek has to frame a single shot that proves what happened at the crime scene.

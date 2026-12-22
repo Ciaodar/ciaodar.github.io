@@ -21,4 +21,4 @@ slugKey: cranberry-nightmares
 
 Built for Erciyes University IT Club's **TeknoJam'24** under the theme *"Nothing is as it seems!"*, Cranberry Nightmares won **1st Place**.
 
-I implemented the core gameplay mechanics and level design—pacing sightlines, platforming beats, and shifting puzzle rooms so the player constantly re-reads familiar spaces.
+I implemented the core gameplay mechanics and level design, pacing sightlines, platforming beats, and shifting puzzle rooms so the player constantly re-reads familiar spaces.

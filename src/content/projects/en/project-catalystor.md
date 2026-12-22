@@ -5,8 +5,8 @@ pubDate: 2025-11-02
 category: jam
 status: released
 jam: "HUJAM'25"
-role: "Game Developer"
-team: "ACM Gazi Yelken"
+role: "Team Captain & Game Developer"
+team: "Yelken"
 techStack:
   - Unity 3D
   - C#

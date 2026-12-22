@@ -5,8 +5,8 @@ pubDate: 2025-05-24
 category: jam
 status: prototype
 jam: "Ankü Gamejam 2025"
-role: "Oyun Geliştirici"
-team: "ACM Gazi Yelken"
+role: "Takım Kaptanı & Oyun Geliştirici"
+team: "Yelken"
 techStack:
   - Unity
   - C#

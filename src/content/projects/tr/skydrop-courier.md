@@ -11,6 +11,7 @@ techStack:
   - Active Ragdoll
   - UI Toolkit
   - HLSL
+cover: "/images/projects/skydrop-courier.webp"
 featured: true
 order: 1
 lang: tr
@@ -21,7 +22,7 @@ SkyDrop Courier klasik dikey platform döngüsünü tersine çeviriyor: düşmek
 
 ## Temel Mühendislik Sistemleri
 
-- **Kök-stabilizasyonlu hibrit Active Ragdoll**: Karakterler `FreezeRotation` olmadan çalışıyor. Yaylı pelvis ışını ile Quaternion Upright PD stabilizer kuryeyi dengede tutarken tökezleme, tutunma ve savrulmayı fiziksel bırakıyor.
+- **Fizik tabanlı karakter hareketi**: Tırmanış kontrolünü korurken tökezleme, tutunma ve savrulmayı fiziksel bırakan hibrit bir ragdoll kurgusu üzerine kurulu.
 - **Balistik Elytra süzülme fiziği**: Bakış eğimine dayalı tek bir uçuş modeli dalışta hızlanmayı, tırmanışta yavaşlamayı ve stall eşiğinin altında serbest düşüşe geçişi yönetiyor.
 - **Yo-yo farming önleyici dalış ekonomisi**: Kule yüksekliği 1 metrelik dilimlere bölünüyor. Her puan kazanımında ilgili dilimin kalan verimi `0.75x` azalarak kısa zıplama tekrarını caydırıyor ve yüksekten atlayışı ödüllendiriyor.
 - **See-through TPS kamera ve culling**: Yakın engellerde `UrpLitSeeThrough` shader kesimi açılıyor; uzak engellerde kamera titremeyi önleyen histerezis bandıyla öne çekiliyor.

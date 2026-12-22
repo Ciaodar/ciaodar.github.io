@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { SITE } from '@/config/site';
 import { CV_DATA } from '@/data/cv';
 import { UI, localizedHref, type Locale } from '@/i18n/ui';
@@ -18,17 +19,17 @@ const altLang: Locale = lang === 'en' ? 'tr' : 'en';
   lang={lang}
   title={t.cv.pageTitle}
   description={t.cv.pageDescription}
-  mainClass="mx-auto w-full max-w-[820px] flex-1 px-4 py-8 sm:px-6 sm:py-12 print:m-0 print:max-w-none print:p-0"
+  mainClass="mx-auto w-full max-w-[840px] flex-1 px-4 py-8 sm:px-6 sm:py-12 print:m-0 print:max-w-none print:p-0"
 >
   <!-- Web-only print utility bar -->
-  <div class="mb-6 flex flex-col gap-3 border border-border bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
+  <div class="plate mb-6 flex flex-col gap-3 bg-surface-paper px-5 py-4 sm:flex-row sm:items-center sm:justify-between print:hidden">
     <p class="text-xs leading-relaxed text-ink-muted">
       {t.cv.printHint}
     </p>
     <div class="flex shrink-0 flex-wrap items-center gap-2">
       <a
         href={localizedHref('/cv', altLang)}
-        class="inline-flex min-h-[34px] items-center rounded-[2px] border border-border bg-bg px-3 py-1.5 font-mono text-xs text-ink transition-colors duration-150 hover:border-border-strong"
+        class="hw-btn hw-btn-paper inline-flex min-h-[36px] items-center px-3 py-1.5 font-mono text-xs font-semibold"
       >
         {t.cv.altLangLabel}
       </a>
@@ -36,8 +37,9 @@ const altLang: Locale = lang === 'en' ? 'tr' : 'en';
         type="button"
         onclick="window.print()"
         aria-label={t.cv.printButton}
-        class="inline-flex min-h-[34px] cursor-pointer items-center justify-center rounded-[2px] bg-primary px-4 py-1.5 text-xs font-medium text-on-primary transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
+        class="hw-btn hw-btn-accent inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.04em]"
       >
+        <Icon name="printer" class="h-3.5 w-3.5" />
         {t.cv.printButton}
       </button>
     </div>
@@ -46,13 +48,13 @@ const altLang: Locale = lang === 'en' ? 'tr' : 'en';
   <!-- ATS-Compliant Single-Column Semantic CV Document -->
   <article
     aria-label={t.cv.pageTitle}
-    class="cv-document border border-border bg-surface px-6 py-8 text-ink sm:px-11 sm:py-11 print:border-0 print:p-0"
+    class="cv-document plate bg-surface-paper px-6 py-8 text-ink sm:px-11 sm:py-11 print:border-0 print:p-0"
   >
-    <header class="border-b border-border-strong pb-3.5 print:pb-2.5">
-      <h1 class="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl print:text-[19pt]">
+    <header class="border-b-[1.5px] border-border pb-3.5 print:pb-2.5">
+      <h1 class="text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-3xl print:text-[19pt]">
         {SITE.fullName}
       </h1>
-      <p class="mt-0.5 text-sm font-medium text-ink-secondary print:text-[10.5pt] print:text-black">
+      <p class="mt-0.5 text-sm font-semibold text-ink-secondary print:text-[10.5pt] print:text-black">
         {cv.role}
       </p>
       <p class="mt-2 text-xs leading-relaxed text-ink-muted print:text-[8.5pt] print:text-zinc-800">
@@ -75,6 +77,10 @@ const altLang: Locale = lang === 'en' ? 'tr' : 'en';
         |{' '}
         <a href={SITE.nexusmods} class="hover:text-accent hover:underline">
           nexusmods.com/profile/ciaodar/mods
+        </a>{' '}
+        |{' '}
+        <a href={SITE.curseforge} class="hover:text-accent hover:underline">
+          curseforge.com/members/ciaodar/projects
         </a>{' '}
         |{' '}
         <a href={SITE.website} class="hover:text-accent hover:underline">
@@ -102,8 +108,8 @@ const altLang: Locale = lang === 'en' ? 'tr' : 'en';
         {cv.experience.map((job) => (
           <article>
             <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
-              <h3 class="text-sm font-semibold text-ink print:text-[9.5pt]">
-                {job.role} — {job.company}
+              <h3 class="text-sm font-bold text-ink print:text-[9.5pt]">
+                {job.role}, {job.company}
                 {job.location && (
                   <span class="font-normal text-ink-muted print:text-zinc-800"> | {job.location}</span>
                 )}
@@ -129,8 +135,8 @@ const altLang: Locale = lang === 'en' ? 'tr' : 'en';
       </h2>
       <div class="mt-2 flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between print:mt-1.5">
         <div>
-          <h3 class="text-sm font-semibold text-ink print:text-[9.5pt]">
-            {cv.education.school} — {cv.education.degree}
+          <h3 class="text-sm font-bold text-ink print:text-[9.5pt]">
+            {cv.education.school}, {cv.education.degree}
           </h3>
           <p class="text-xs text-ink-muted print:text-[8.5pt] print:text-zinc-800">
             {cv.education.location}
@@ -151,7 +157,7 @@ const altLang: Locale = lang === 'en' ? 'tr' : 'en';
         {cv.projects.map((project) => (
           <article>
             <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <h3 class="text-sm font-semibold text-ink print:text-[9.5pt]">
+              <h3 class="text-sm font-bold text-ink print:text-[9.5pt]">
                 {project.url ? (
                   <a href={project.url} class="hover:text-accent hover:underline">
                     {project.name}
@@ -174,7 +180,7 @@ const altLang: Locale = lang === 'en' ? 'tr' : 'en';
       </div>
     </section>
 
-    <!-- Technical Skills (Plain text rows — ATS compliant) -->
+    <!-- Technical Skills -->
     <section class="mt-5 print:mt-3.5">
       <h2 class="border-b border-border pb-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink print:border-zinc-900 print:text-[9.5pt]">
         {t.cv.sections.skills}
@@ -198,8 +204,7 @@ const altLang: Locale = lang === 'en' ? 'tr' : 'en';
         {cv.awards.map((award) => (
           <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
             <span>
-              <strong class="font-semibold text-ink print:text-black">{award.title}</strong> —{' '}
-              {award.detail}
+              <strong class="font-semibold text-ink print:text-black">{award.title}</strong> ({' '}{award.detail})
             </span>
             <time class="font-mono text-xs text-ink-muted print:font-sans print:text-[8.5pt] print:text-zinc-800">
               {award.year}
@@ -218,8 +223,7 @@ const altLang: Locale = lang === 'en' ? 'tr' : 'en';
         {cv.certifications.map((cert) => (
           <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
             <span>
-              <strong class="font-semibold text-ink print:text-black">{cert.title}</strong> —{' '}
-              {cert.issuer}
+              <strong class="font-semibold text-ink print:text-black">{cert.title}</strong> ({cert.issuer})
             </span>
             <time class="font-mono text-xs text-ink-muted print:font-sans print:text-[8.5pt] print:text-zinc-800">
               {cert.date}

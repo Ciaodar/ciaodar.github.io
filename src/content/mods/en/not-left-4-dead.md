@@ -10,6 +10,7 @@ downloads: "200"
 endorsements: 6
 repoUrl: "https://github.com/Ciaodar/NotLeft4Dead"
 modUrl: "https://www.nexusmods.com/mountandblade2bannerlord/mods/14737"
+cover: "/images/mods/not-left-4-dead.webp"
 order: 4
 lang: en
 slugKey: not-left-4-dead

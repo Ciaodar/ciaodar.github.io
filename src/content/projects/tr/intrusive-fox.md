@@ -5,8 +5,8 @@ pubDate: 2025-04-28
 category: jam
 status: prototype
 jam: "Ankara Game Jam’25"
-role: "Takım Lideri & Oyun Geliştirici"
-team: "ACM Gazi Yelken"
+role: "Takım Kaptanı & Oyun Geliştirici"
+team: "Yelken"
 techStack:
   - Unity
   - C#
@@ -14,6 +14,7 @@ techStack:
 repoUrl: "https://github.com/Ciaodar/ACMGazi-Yelken"
 liveUrl: "https://ciaodar.itch.io/intrusive-fox"
 youtubeUrl: "https://www.youtube.com/watch?v=UsjDvN9_I0I"
+cover: "/images/projects/intrusive-fox.gif"
 order: 7
 lang: tr
 slugKey: intrusive-fox

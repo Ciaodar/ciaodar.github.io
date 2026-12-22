@@ -5,13 +5,14 @@ pubDate: 2025-10-19
 category: jam
 status: released
 jam: "Jamination 8"
-role: "Team Lead"
-team: "ACM Gazi Yelken"
+role: "Team Captain"
+team: "Yelken"
 techStack:
   - Unity 3D
   - C#
 repoUrl: "https://github.com/Ciaodar/Unstable-Yelken"
 liveUrl: "https://duhan-demir.itch.io/zomlien-spaze"
+cover: "/images/projects/zomlien-spaze.gif"
 order: 6
 lang: en
 slugKey: zomlien-spaze

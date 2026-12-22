@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { SITE } from '@/config/site';
 import { UI, localizedHref, type Locale } from '@/i18n/ui';
 import { formatDate } from '@/utils/format';
@@ -19,24 +20,28 @@ const t = UI[lang];
 
 <BaseLayout
   lang={lang}
-  title={`${title} — ${SITE.name}`}
+  title={`${title} | ${SITE.name}`}
   description={description}
   ogType="article"
-  mainClass="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-8 sm:py-14"
+  mainClass="mx-auto w-full max-w-4xl flex-1 px-5 py-10 sm:px-8 sm:py-14"
 >
-  <nav aria-label={t.breadcrumbLabel} class="mb-8">
+  <nav aria-label={t.breadcrumbLabel} class="mb-6">
     <a
       href={localizedHref('/blog', lang)}
-      class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors duration-150 hover:text-accent"
+      class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs font-medium"
     >
       <span aria-hidden="true">←</span>
       {t.blog.backToAll}
     </a>
   </nav>
 
-  <article>
-    <header class="mb-10 border-b border-border pb-8">
+  <article class="plate p-6 sm:p-10">
+    <header class="mb-9 border-b-[1.5px] border-border pb-8">
       <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-ink-muted">
+        <span class="inline-flex items-center gap-1.5 border border-border bg-primary px-2 py-0.5 font-semibold uppercase text-on-primary">
+          <Icon name="book" class="h-3 w-3" />
+          DEVLOG
+        </span>
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
         {updatedDate && (
           <span>
@@ -46,19 +51,19 @@ const t = UI[lang];
         )}
       </div>
 
-      <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+      <h1 class="font-display text-[clamp(1.85rem,3.6vw,2.75rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink">
         {title}
       </h1>
 
-      <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-secondary">
+      <p class="mt-4 max-w-[62ch] text-base leading-relaxed text-ink-secondary">
         {description}
       </p>
 
       {tags.length > 0 && (
         <ul aria-label={t.blog.tagsLabel} class="mt-5 flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <li class="rounded-[2px] border border-border bg-surface-muted px-2 py-0.5 font-mono text-xs text-ink-secondary">
-              {tag}
+            <li class="border border-border bg-surface-muted px-2.5 py-0.5 font-mono text-xs text-ink">
+              #{tag}
             </li>
           ))}
         </ul>

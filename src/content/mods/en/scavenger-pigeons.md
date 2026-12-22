@@ -8,7 +8,7 @@ loaders:
 downloads: "43"
 endorsements: 1
 modUrl: "https://www.nexusmods.com/mountandblade2bannerlord/mods/15129"
-cover: "/images/mods/scavenger-pigeons.png"
+cover: "/images/mods/scavenger-pigeons.webp"
 order: 6
 lang: en
 slugKey: scavenger-pigeons

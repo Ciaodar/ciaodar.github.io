@@ -10,6 +10,7 @@ techStack:
   - JavaScript
   - HTML5
 liveUrl: "https://ciaodar.itch.io/emerald-seeker"
+cover: "/images/projects/emerald-seeker.gif"
 order: 12
 lang: tr
 slugKey: emerald-seeker

@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import ProjectArtwork from '@/components/ui/ProjectArtwork.astro';
 import { SITE } from '@/config/site';
 import { UI, localizedHref, type Locale } from '@/i18n/ui';
 import { formatDate, formatMonthYear } from '@/utils/format';
@@ -16,266 +18,529 @@ const featuredProjects = (
   await getCollection('projects', ({ data }) => data.lang === lang && data.featured)
 ).sort((a, b) => a.data.order - b.data.order || b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
+const [leadProject, ...secondaryProjects] = featuredProjects;
+
 const featuredMods = (
   await getCollection('mods', ({ data }) => data.lang === lang && data.featured)
 )
   .sort((a, b) => a.data.order - b.data.order || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 4);
+  .slice(0, 6);
 
 const latestPosts = (
   await getCollection('blog', ({ data }) => data.lang === lang && !data.draft)
 )
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+  .slice(0, 2);
+
+const techStack: { label: string; icon: IconName }[] = [
+  { label: 'Unity URP / VR', icon: 'unity' },
+  { label: 'C# & Harmony', icon: 'csharp' },
+  { label: 'Java Fabric / NeoForge', icon: 'java' },
+  { label: 'Kotlin Compose', icon: 'kotlin' },
+  { label: 'Python', icon: 'python' },
+  { label: 'Photon Fusion 2', icon: 'cpu' },
+];
+
+const platformLinks: { label: string; href: string; icon: IconName }[] = [
+  { label: 'GitHub', href: SITE.github, icon: 'github' },
+  { label: 'LinkedIn', href: SITE.linkedin, icon: 'linkedin' },
+  { label: 'itch.io', href: SITE.itch, icon: 'itch' },
+  { label: 'NexusMods', href: SITE.nexusmods, icon: 'nexus' },
+  { label: 'CurseForge', href: SITE.curseforge, icon: 'curseforge' },
+];
 ---
 
 <BaseLayout lang={lang} title={t.siteTitle} description={t.siteDescription}>
-  <!-- Hero -->
-  <section aria-labelledby="hero-title" class="pb-12 pt-2 sm:pb-16 sm:pt-6">
-    <p class="mb-4 font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
-      {t.home.eyebrow}
-    </p>
-    <h1
-      id="hero-title"
-      class="max-w-[18ch] text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink"
-    >
-      {t.home.headline}
-    </h1>
-    <p class="mt-5 max-w-[60ch] text-base leading-[1.68] text-ink-secondary sm:text-lg">
-      {t.home.intro}
-    </p>
+  <!-- First Viewport: Physical Studio Spec Spread -->
+  <section aria-labelledby="hero-title" class="border-b-[1.5px] border-border pb-12 pt-2 sm:pb-16">
+    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Left: Editorial Identity & Hardware Action Bar -->
+      <div class="lg:col-span-7">
+        <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-accent">
+            <span class="inline-block h-2 w-2 bg-accent" aria-hidden="true" />
+            {t.home.availability}
+          </span>
+          <span aria-hidden="true">/</span>
+          <span>{SITE.location[lang]}</span>
+        </div>
 
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <a
-        href={localizedHref('/projects', lang)}
-        class="inline-flex min-h-[42px] items-center rounded-[2px] bg-primary px-5 py-2 text-sm font-medium text-on-primary transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
-      >
-        {t.home.ctaProjects}
-      </a>
-      <a
-        href={localizedHref('/mods', lang)}
-        class="inline-flex min-h-[42px] items-center rounded-[2px] border border-border bg-surface px-5 py-2 text-sm font-medium text-ink transition-[border-color,transform] duration-150 hover:border-border-strong active:scale-[0.98]"
-      >
-        {t.home.ctaMods}
-      </a>
-      <a
-        href={localizedHref('/cv', lang)}
-        class="inline-flex min-h-[42px] items-center rounded-[2px] px-3 py-2 font-mono text-xs text-ink-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
-      >
-        {t.home.ctaCv} →
-      </a>
-    </div>
-  </section>
+        <h1
+          id="hero-title"
+          class="font-display text-[clamp(2.4rem,5.4vw,4.15rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink"
+        >
+          {t.home.headline}
+        </h1>
 
-  <!-- Selected Projects -->
-  <section aria-labelledby="selected-projects-title" class="border-t border-border py-12 sm:py-16">
-    <div class="mb-6 flex items-baseline justify-between gap-4">
-      <h2
-        id="selected-projects-title"
-        class="text-xl font-semibold tracking-[-0.015em] text-ink"
-      >
-        {t.home.selectedProjects}
-      </h2>
-      <a
-        href={localizedHref('/projects', lang)}
-        class="font-mono text-xs text-ink-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
-      >
-        {t.home.viewAll} →
-      </a>
-    </div>
+        <p class="mt-4 border-l-[3px] border-accent pl-4 font-display text-lg font-semibold leading-snug text-ink sm:text-xl">
+          {t.home.subhead}
+        </p>
 
-    <ul class="divide-y divide-border border-y border-border">
-      {featuredProjects.map((project) => (
-        <li class="py-5">
+        <p class="mt-5 max-w-[58ch] text-base leading-[1.7] text-ink-secondary">
+          {t.home.intro}
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
           <a
-            href={localizedHref(`/projects/${project.data.slugKey}`, lang)}
-            class="group flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"
+            href={localizedHref('/projects', lang)}
+            class="hw-btn hw-btn-accent inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em]"
           >
-            <div class="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-start">
-              {project.data.cover && (
-                <div class="w-full shrink-0 overflow-hidden rounded-[2px] border border-border bg-surface sm:w-36">
-                  <img
-                    src={project.data.cover}
-                    alt={project.data.title}
-                    class="aspect-video w-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-              )}
-              <div class="min-w-0 space-y-1.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-accent">
-                    {project.data.title}
-                  </h3>
-                  {project.data.status === 'in-development' && (
-                    <span class="rounded-[2px] border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-ink-secondary">
-                      {t.projects.status['in-development']}
-                    </span>
-                  )}
-                  {project.data.award && (
-                    <span class="rounded-[2px] border border-accent/40 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-accent">
-                      {project.data.award}
-                    </span>
-                  )}
-                </div>
-                <p class="max-w-[58ch] text-sm leading-relaxed text-ink-secondary">
-                  {project.data.description}
-                </p>
-                {project.data.techStack.length > 0 && (
-                  <p class="pt-0.5 font-mono text-xs text-ink-muted">
-                    {project.data.techStack.join(' · ')}
-                  </p>
-                )}
-              </div>
-            </div>
-            <time
-              datetime={project.data.pubDate.toISOString()}
-              class="shrink-0 font-mono text-xs text-ink-muted"
-            >
-              {formatMonthYear(project.data.pubDate, lang)}
-            </time>
+            <Icon name="gamepad" class="h-4 w-4" />
+            {t.home.ctaProjects}
           </a>
-        </li>
+          <a
+            href={localizedHref('/mods', lang)}
+            class="hw-btn hw-btn-ink inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em]"
+          >
+            <Icon name="puzzle" class="h-4 w-4" />
+            {t.home.ctaMods}
+            <span class="border-l border-on-primary/30 pl-2 font-mono text-[11px] tabular-nums">
+              {SITE.stats.combinedDownloads}
+            </span>
+          </a>
+          <a
+            href={localizedHref('/cv', lang)}
+            class="hw-btn hw-btn-paper inline-flex min-h-[44px] items-center gap-2 px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.04em]"
+          >
+            <Icon name="file-text" class="h-3.5 w-3.5" />
+            {t.home.ctaCv}
+          </a>
+        </div>
+
+        <!-- Compact Ruled Spec Strip -->
+        <dl class="mt-8 grid grid-cols-2 gap-[1.5px] border-[1.5px] border-border bg-border sm:grid-cols-4">
+          <div class="bg-surface-paper px-3.5 py-2.5">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">Mod Reach</dt>
+            <dd class="mt-0.5 font-display text-base font-bold text-ink tabular-nums">
+              {SITE.stats.combinedDownloads}
+            </dd>
+          </div>
+          <div class="bg-surface-paper px-3.5 py-2.5">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">TeknoJam’24</dt>
+            <dd class="mt-0.5 font-display text-base font-bold text-accent">1st Place</dd>
+          </div>
+          <div class="bg-surface-paper px-3.5 py-2.5">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">Yelken</dt>
+            <dd class="mt-0.5 font-display text-base font-bold text-ink">
+              {lang === 'tr' ? 'Takım Kaptanı' : 'Team Captain'}
+            </dd>
+          </div>
+          <div class="bg-surface-paper px-3.5 py-2.5">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">Education</dt>
+            <dd class="mt-0.5 font-display text-base font-bold text-ink">Gazi CS</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Right: Physical Portrait Specimen Plate -->
+      <aside class="lg:col-span-5">
+        <div class="plate overflow-hidden">
+          <div class="flex items-center justify-between border-b-[1.5px] border-border bg-plate-dark px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
+            <span class="inline-flex items-center gap-2">
+              <img
+                src="/images/brand/ciaodar-logo.webp"
+                alt="Ciaodar"
+                width="16"
+                height="16"
+                class="h-4 w-4 object-contain"
+              />
+              SPECIMEN // @{SITE.handle}
+            </span>
+            <span>ANKARA, TR</span>
+          </div>
+
+          <div class="bg-plate-dark">
+            <img
+              src="/images/brand/metehan.webp"
+              alt={SITE.fullName}
+              width="720"
+              height="720"
+              loading="eager"
+              class="aspect-[4/3.6] w-full object-cover object-top"
+            />
+          </div>
+
+          <div class="border-t-[1.5px] border-border bg-surface-paper p-3">
+            <div class="grid grid-cols-5 gap-1.5 font-mono text-[10px]">
+              {platformLinks.map((item) => (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  title={item.label}
+                  class="flex flex-col items-center justify-center gap-1 border border-border-subtle bg-bg py-2 text-ink transition-colors duration-150 hover:border-border hover:bg-primary hover:text-on-primary"
+                >
+                  <Icon name={item.icon} class="h-4 w-4" />
+                  <span class="truncate">{item.label.replace('Mods', '')}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Core Toolbelt Bar -->
+    <div class="mt-10 flex flex-wrap items-center gap-2 border-t border-border-subtle pt-5">
+      <span class="mr-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
+        {t.home.stackLabel}:
+      </span>
+      {techStack.map((item) => (
+        <span class="inline-flex items-center gap-1.5 border border-border bg-surface-paper px-2.5 py-1 font-mono text-xs font-medium text-ink">
+          <Icon name={item.icon} class="h-3.5 w-3.5 text-accent" />
+          {item.label}
+        </span>
       ))}
-    </ul>
+    </div>
   </section>
 
-  <!-- Modding Showcase -->
-  <section aria-labelledby="modding-title" class="border-t border-border py-12 sm:py-16">
-    <div class="mb-3 flex items-baseline justify-between gap-4">
-      <h2 id="modding-title" class="text-xl font-semibold tracking-[-0.015em] text-ink">
-        {t.home.moddingTitle}
-      </h2>
+  <!-- Featured Exhibition Plates -->
+  <section aria-labelledby="selected-projects-title" class="border-b-[1.5px] border-border py-12 sm:py-16">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-accent">
+          CAT.01 / {t.projects.sectionGames}
+        </p>
+        <h2
+          id="selected-projects-title"
+          class="mt-1 font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl"
+        >
+          {t.home.selectedProjects}
+        </h2>
+      </div>
       <a
-        href={localizedHref('/mods', lang)}
-        class="font-mono text-xs text-ink-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+        href={localizedHref('/projects', lang)}
+        class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.04em]"
       >
-        {t.home.viewAll} →
+        {t.home.viewAll}
+        <Icon name="arrow-right" class="h-3.5 w-3.5" />
       </a>
     </div>
-    <p class="mb-6 max-w-[60ch] text-sm leading-relaxed text-ink-secondary">
-      {t.home.moddingLead}
-    </p>
 
-    <dl class="mb-8 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
-      <div class="bg-surface px-4 py-3.5">
-        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
+    <!-- Lead Wide Exhibition Plate -->
+    {leadProject && (
+      <a
+        href={localizedHref(`/projects/${leadProject.data.slugKey}`, lang)}
+        class="plate-interactive group mb-8 grid grid-cols-1 overflow-hidden lg:grid-cols-12"
+      >
+        <div class="overflow-hidden border-b-[1.5px] border-border bg-plate-dark lg:col-span-7 lg:border-b-0 lg:border-r-[1.5px]">
+          <img
+            src={leadProject.data.cover}
+            alt={leadProject.data.title}
+            loading="eager"
+            class="h-full w-full object-cover transition-transform duration-300 ease-[var(--ease-out-quint)] group-hover:scale-[1.03]"
+          />
+        </div>
+
+        <div class="flex flex-col justify-between bg-surface-paper p-6 sm:p-8 lg:col-span-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
+              <span class="border border-border bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-on-accent">
+                {t.projects.status[leadProject.data.status]}
+              </span>
+              <time datetime={leadProject.data.pubDate.toISOString()}>
+                {formatMonthYear(leadProject.data.pubDate, lang)}
+              </time>
+            </div>
+            <h3 class="mt-3 font-display text-2xl font-extrabold tracking-tight text-ink group-hover:text-accent sm:text-3xl">
+              {leadProject.data.title}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              {leadProject.data.description}
+            </p>
+          </div>
+
+          <div class="mt-6 border-t border-border-subtle pt-4">
+            <ul class="flex flex-wrap gap-1.5">
+              {leadProject.data.techStack.map((tech) => (
+                <li class="border border-border bg-bg px-2 py-0.5 font-mono text-[11px] font-medium text-ink">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.06em] text-ink group-hover:text-accent">
+              {t.projects.inspect}
+              <Icon name="arrow-right" class="h-3.5 w-3.5" />
+            </p>
+          </div>
+        </div>
+      </a>
+    )}
+
+    <!-- 3 Secondary Real-Media Plates -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {secondaryProjects.map((project) => (
+        <a
+          href={localizedHref(`/projects/${project.data.slugKey}`, lang)}
+          class="plate-interactive group flex flex-col overflow-hidden"
+        >
+          <ProjectArtwork
+            cover={project.data.cover}
+            title={project.data.title}
+            slugKey={project.data.slugKey}
+            stamp={project.data.award ?? t.projects.status[project.data.status]}
+          />
+          <div class="flex flex-1 flex-col justify-between bg-surface-paper p-5">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-display text-lg font-bold tracking-tight text-ink group-hover:text-accent">
+                  {project.data.title}
+                </h3>
+                <time
+                  datetime={project.data.pubDate.toISOString()}
+                  class="shrink-0 font-mono text-[11px] text-ink-muted"
+                >
+                  {formatMonthYear(project.data.pubDate, lang)}
+                </time>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                {project.data.description}
+              </p>
+            </div>
+            {project.data.techStack.length > 0 && (
+              <ul class="mt-4 flex flex-wrap gap-1.5 border-t border-border-subtle pt-3">
+                {project.data.techStack.slice(0, 3).map((tech) => (
+                  <li class="border border-border-subtle bg-bg px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Modding Archive (NexusMods + CurseForge) -->
+  <section aria-labelledby="modding-title" class="border-b-[1.5px] border-border py-12 sm:py-16">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-accent">
+          CAT.02 / NEXUSMODS &amp; CURSEFORGE
+        </p>
+        <h2
+          id="modding-title"
+          class="mt-1 font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl"
+        >
+          {t.home.moddingTitle}
+        </h2>
+        <p class="mt-2 max-w-[62ch] text-sm text-ink-secondary">{t.home.moddingLead}</p>
+      </div>
+      <a
+        href={localizedHref('/mods', lang)}
+        class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.04em]"
+      >
+        {t.home.viewAll}
+        <Icon name="arrow-right" class="h-3.5 w-3.5" />
+      </a>
+    </div>
+
+    <!-- Printed Ledger Table (No SaaS KPI boxes) -->
+    <dl class="mb-8 grid grid-cols-2 gap-[1.5px] border-[1.5px] border-border bg-border lg:grid-cols-4">
+      <div class="bg-surface-paper p-4">
+        <dt class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+          <Icon name="download" class="h-3.5 w-3.5 text-accent" />
+          {t.home.statCombined}
+        </dt>
+        <dd class="mt-1 font-display text-2xl font-extrabold text-ink tabular-nums">
+          {SITE.stats.combinedDownloads}
+        </dd>
+      </div>
+      <div class="bg-surface-paper p-4">
+        <dt class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+          <Icon name="nexus" class="h-3.5 w-3.5 text-ink" />
+          {t.home.statNexus}
+        </dt>
+        <dd class="mt-1 font-display text-2xl font-extrabold text-ink tabular-nums">
           {SITE.stats.nexusUniqueDownloads}
         </dd>
-        <dt class="mt-0.5 text-[11px] leading-snug text-ink-muted">{t.home.statUnique}</dt>
       </div>
-      <div class="bg-surface px-4 py-3.5">
-        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
-          {SITE.stats.nexusTotalDownloads}
+      <div class="bg-surface-paper p-4">
+        <dt class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+          <Icon name="curseforge" class="h-3.5 w-3.5 text-accent" />
+          {t.home.statCurseforge}
+        </dt>
+        <dd class="mt-1 font-display text-2xl font-extrabold text-ink tabular-nums">
+          {SITE.stats.curseforgeDownloads}
         </dd>
-        <dt class="mt-0.5 text-[11px] leading-snug text-ink-muted">{t.home.statTotal}</dt>
       </div>
-      <div class="bg-surface px-4 py-3.5">
-        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
-          {SITE.stats.bannerlordMods}
+      <div class="bg-surface-paper p-4">
+        <dt class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+          <Icon name="layers" class="h-3.5 w-3.5 text-ink" />
+          {t.home.statProjects}
+        </dt>
+        <dd class="mt-1 font-display text-2xl font-extrabold text-ink tabular-nums">
+          {SITE.stats.bannerlordMods + SITE.stats.minecraftProjects + 1}
         </dd>
-        <dt class="mt-0.5 text-[11px] leading-snug text-ink-muted">{t.home.statBannerlord}</dt>
-      </div>
-      <div class="bg-surface px-4 py-3.5">
-        <dd class="font-mono text-lg font-semibold text-ink tabular-nums">
-          {SITE.stats.minecraftMods}
-        </dd>
-        <dt class="mt-0.5 text-[11px] leading-snug text-ink-muted">{t.home.statMinecraft}</dt>
       </div>
     </dl>
 
-    <ul class="divide-y divide-border border-y border-border">
+    <!-- 6 Visual Mod Specimen Plates -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {featuredMods.map((mod) => (
-        <li class="py-4">
-          <a
-            href={localizedHref(`/mods/${mod.data.slugKey}`, lang)}
-            class="group flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-          >
-            <div class="min-w-0 space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-accent">
-                  {mod.data.title}
-                </h3>
-                <span class="font-mono text-[11px] text-ink-muted">
-                  {t.mods.gameLabels[mod.data.game]}
-                </span>
-              </div>
-              <p class="max-w-[58ch] text-sm leading-relaxed text-ink-secondary">
+        <a
+          href={localizedHref(`/mods/${mod.data.slugKey}`, lang)}
+          class="plate-interactive group flex flex-col overflow-hidden"
+        >
+          <ProjectArtwork
+            cover={mod.data.cover}
+            title={mod.data.title}
+            slugKey={mod.data.slugKey}
+            stamp={t.mods.gameLabels[mod.data.game]}
+          />
+          <div class="flex flex-1 flex-col justify-between bg-surface-paper p-4">
+            <div>
+              <h3 class="font-display text-base font-bold tracking-tight text-ink group-hover:text-accent">
+                {mod.data.title}
+              </h3>
+              <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
                 {mod.data.description}
               </p>
             </div>
-            {mod.data.downloads && (
-              <span class="shrink-0 font-mono text-xs text-ink-muted tabular-nums">
-                {mod.data.downloads} {t.mods.downloads}
+            <div class="mt-4 flex items-center justify-between border-t border-border-subtle pt-3 font-mono text-[11px] tabular-nums">
+              <span class="inline-flex items-center gap-1 font-semibold text-ink">
+                <Icon name="download" class="h-3.5 w-3.5 text-accent" />
+                {mod.data.downloads ?? 'Open Source'}
               </span>
-            )}
-          </a>
-        </li>
+              <span class="inline-flex items-center gap-1 text-ink-muted">
+                <Icon name={mod.data.game === 'minecraft' ? 'curseforge' : 'nexus'} class="h-3.5 w-3.5" />
+                {mod.data.game === 'minecraft' ? 'CurseForge' : 'NexusMods'}
+              </span>
+            </div>
+          </div>
+        </a>
       ))}
-    </ul>
+    </div>
   </section>
 
-  <!-- ACM Gazi Yelken & Community -->
-  <section aria-labelledby="community-title" class="border-t border-border py-12 sm:py-16">
-    <h2 id="community-title" class="text-xl font-semibold tracking-[-0.015em] text-ink">
-      {t.home.communityTitle}
-    </h2>
-    <p class="mt-4 max-w-[65ch] text-sm leading-[1.7] text-ink-secondary sm:text-[0.95rem]">
-      {t.home.communityBody}
-    </p>
-    <p class="mt-4">
-      <a
-        href={SITE.ayazjam}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="font-mono text-xs text-accent underline decoration-border underline-offset-4 transition-colors duration-150 hover:decoration-accent"
-      >
-        {t.home.communityLink} ↗
-      </a>
-    </p>
+  <!-- Yelken & Community Experience Studio Press Block -->
+  <section aria-labelledby="community-title" class="border-b-[1.5px] border-border py-12 sm:py-16">
+    <div class="plate grid grid-cols-1 overflow-hidden lg:grid-cols-12">
+      <div class="bg-surface-paper p-6 sm:p-9 lg:col-span-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-accent">
+          {t.home.communityBadge}
+        </p>
+        <h2
+          id="community-title"
+          class="mt-1.5 font-display text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-3xl"
+        >
+          {t.home.communityTitle}
+        </h2>
+        <p class="mt-4 text-sm leading-[1.78] text-ink-secondary sm:text-[0.95rem]">
+          {t.home.communityBody}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={SITE.yelken}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hw-btn hw-btn-accent inline-flex items-center gap-1.5 px-4 py-2 font-mono text-xs font-semibold uppercase"
+          >
+            <Icon name="itch" class="h-3.5 w-3.5" />
+            {t.home.communityLink}
+          </a>
+          <a
+            href={SITE.itch}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-4 py-2 font-mono text-xs font-semibold uppercase"
+          >
+            <Icon name="itch" class="h-3.5 w-3.5" />
+            ciaodar.itch.io
+          </a>
+        </div>
+      </div>
+
+      <dl class="flex flex-col justify-between divide-y divide-border border-t-[1.5px] border-border bg-plate-dark text-ink lg:col-span-4 lg:border-l-[1.5px] lg:border-t-0">
+        <div class="p-5">
+          <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">
+            {t.home.communityStat1Label}
+          </dt>
+          <dd class="mt-1 font-display text-2xl font-extrabold tabular-nums">
+            {t.home.communityStat1Val}
+          </dd>
+        </div>
+        <div class="p-5">
+          <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">
+            {t.home.communityStat2Label}
+          </dt>
+          <dd class="mt-1 inline-flex items-center gap-2 font-display text-2xl font-extrabold text-accent">
+            <Icon name="trophy" class="h-5 w-5" />
+            {t.home.communityStat2Val}
+          </dd>
+        </div>
+        <div class="p-5">
+          <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">
+            {t.home.communityStat3Label}
+          </dt>
+          <dd class="mt-1 font-display text-2xl font-extrabold tabular-nums">
+            {t.home.communityStat3Val}
+          </dd>
+        </div>
+      </dl>
+    </div>
   </section>
 
-  <!-- Latest Devlogs -->
-  <section aria-labelledby="latest-posts-title" class="border-t border-border py-12 sm:py-16">
-    <div class="mb-6 flex items-baseline justify-between gap-4">
-      <h2
-        id="latest-posts-title"
-        class="text-xl font-semibold tracking-[-0.015em] text-ink"
-      >
-        {t.home.latestPosts}
-      </h2>
+  <!-- Engineering Devlogs -->
+  <section aria-labelledby="latest-posts-title" class="pt-12 sm:pt-16">
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-accent">
+          CAT.03 / {t.blog.title}
+        </p>
+        <h2
+          id="latest-posts-title"
+          class="mt-1 font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl"
+        >
+          {t.home.latestPosts}
+        </h2>
+      </div>
       <a
         href={localizedHref('/blog', lang)}
-        class="font-mono text-xs text-ink-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+        class="hw-btn hw-btn-paper inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.04em]"
       >
-        {t.home.viewAll} →
+        {t.home.viewAll}
+        <Icon name="arrow-right" class="h-3.5 w-3.5" />
       </a>
     </div>
 
-    <ul class="divide-y divide-border border-y border-border">
-      {latestPosts.map((post) => (
-        <li class="py-5">
-          <a
-            href={localizedHref(`/blog/${post.data.slugKey}`, lang)}
-            class="group flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-          >
-            <div class="space-y-1">
-              <h3 class="text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-accent">
-                {post.data.title}
-              </h3>
-              <p class="max-w-[60ch] text-sm leading-relaxed text-ink-secondary">
-                {post.data.description}
-              </p>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {latestPosts.map((post, i) => (
+        <a
+          href={localizedHref(`/blog/${post.data.slugKey}`, lang)}
+          class="plate-interactive group flex flex-col justify-between bg-surface-paper p-6"
+        >
+          <div>
+            <div class="mb-3 flex items-center justify-between border-b border-border-subtle pb-2.5 font-mono text-xs text-ink-muted">
+              <span class="font-semibold text-accent">LOG.0{i + 1}</span>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate, lang)}
+              </time>
             </div>
-            <time
-              datetime={post.data.pubDate.toISOString()}
-              class="shrink-0 font-mono text-xs text-ink-muted"
-            >
-              {formatDate(post.data.pubDate, lang)}
-            </time>
-          </a>
-        </li>
+            <h3 class="font-display text-xl font-bold tracking-tight text-ink group-hover:text-accent">
+              {post.data.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              {post.data.description}
+            </p>
+          </div>
+          <div class="mt-5 flex items-center justify-between gap-2 border-t border-border-subtle pt-4">
+            <ul class="flex flex-wrap gap-1.5">
+              {post.data.tags.slice(0, 3).map((tag) => (
+                <li class="border border-border-subtle bg-bg px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
+                  #{tag}
+                </li>
+              ))}
+            </ul>
+            <span class="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold uppercase text-ink group-hover:text-accent">
+              {t.home.readPost}
+              <Icon name="arrow-right" class="h-3.5 w-3.5" />
+            </span>
+          </div>
+        </a>
       ))}
-    </ul>
+    </div>
   </section>
 </BaseLayout>

@@ -14,7 +14,7 @@ slugKey: questliner-data-driven-quest-engine
 
 Writing a quest mod for Mount & Blade II: Bannerlord usually means subclassing `CampaignBehaviorBase`, hardcoding dialogue branches, wiring save-state sync by hand, and recompiling a DLL every time you tweak a line of dialogue. After building *Sell Me Slave*, *Just Give Up Man!*, and *Not a Noble*, I wanted to stop copying quest boilerplate for every new narrative idea.
 
-That led to **Questliner Framework**—an engine layer that keeps C# strictly generic while story modules ship pure XML and localization tables.
+That led to **Questliner Framework**, an engine layer that keeps C# strictly generic while story modules ship pure XML and localization tables.
 
 ## The Boundary: Engine vs. Narrative
 
@@ -27,7 +27,7 @@ Whenever a story needs behavior the engine cannot express yet, we add a generic 
 
 ## Dynamic Tokens Instead of Hardcoded NPCs
 
-Bannerlord campaigns diverge fast—lords die, settlements change hands, and wars shift borders. Hardcoding a hero ID breaks half the saves that install your mod.
+Bannerlord campaigns diverge fast: lords die, settlements change hands, and wars shift borders. Hardcoding a hero ID breaks half the saves that install your mod.
 
 Questliner resolves references at runtime through alias resolvers (`TargetResolverService`) and injects them into dialogue and journal text via dynamic tokens such as `{Alias_Link}` and `{Alias_Name}`. If a lord is dead or a town belongs to a hostile kingdom, the resolver selects a valid candidate that matches the quest's constraints without crashing the campaign.
 
@@ -37,4 +37,4 @@ Because I publish mods for both international and Turkish players, broken or mis
 
 ## What Worked (and What Stayed Hard)
 
-Separating data from code immediately paid off when iterating on *Scavenger Pigeons*: story edits take seconds instead of full rebuilds, and modpack authors can inspect quests as plain XML. The hardest part remains save-game compatibility when a quest schema changes mid-playthrough—so keeping XML schemas additive and validating deserialization early matters more than clever abstractions.
+Separating data from code immediately paid off when iterating on *Scavenger Pigeons*: story edits take seconds instead of full rebuilds, and modpack authors can inspect quests as plain XML. The hardest part remains save-game compatibility when a quest schema changes mid-playthrough, so keeping XML schemas additive and validating deserialization early matters more than clever abstractions.

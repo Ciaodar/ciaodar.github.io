@@ -11,6 +11,7 @@ techStack:
   - Active Ragdoll
   - UI Toolkit
   - HLSL
+cover: "/images/projects/skydrop-courier.webp"
 featured: true
 order: 1
 lang: en
@@ -21,7 +22,7 @@ SkyDrop Courier flips the usual vertical-platformer loop: falling is not just a 
 
 ## Key Engineering Systems
 
-- **Root-stabilized hybrid Active Ragdoll**: Characters run without `FreezeRotation`. A spring-damper pelvis raycast paired with a Quaternion Upright PD stabilizer keeps the courier balanced while still allowing physical stumbling, ledge grabs, and knockback.
+- **Physics-driven character movement**: Built on a hybrid Active Ragdoll rig that keeps traversal responsive while preserving physical stumbling, ledge grabs, and knockback.
 - **Ballistic Elytra glide physics**: One pitch-driven flight model handles acceleration during dives and deceleration on climbs, transitioning cleanly into freefall when airspeed drops below stall threshold.
 - **Anti-farming dive economy**: Tower altitude is split into 1-meter slices. Each time a player scores from a slice, its remaining yield decays by `0.75x`, discouraging repeated short-hop farming while rewarding taller jumps.
 - **See-through TPS camera & culling**: Custom `UrpLitSeeThrough` shader cutouts handle close occluders, while further walls pull the camera forward with hysteresis so it does not jitter on beams.

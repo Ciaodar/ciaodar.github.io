@@ -1,0 +1,261 @@
+---
+export type IconName =
+  | 'home'
+  | 'folder'
+  | 'puzzle'
+  | 'book'
+  | 'file-text'
+  | 'github'
+  | 'linkedin'
+  | 'itch'
+  | 'nexus'
+  | 'curseforge'
+  | 'youtube'
+  | 'instagram'
+  | 'unity'
+  | 'csharp'
+  | 'java'
+  | 'kotlin'
+  | 'python'
+  | 'minecraft'
+  | 'bannerlord'
+  | 'gamepad'
+  | 'download'
+  | 'star'
+  | 'trophy'
+  | 'users'
+  | 'arrow-right'
+  | 'external'
+  | 'sparkles'
+  | 'printer'
+  | 'map-pin'
+  | 'terminal'
+  | 'layers'
+  | 'cpu'
+  | 'code'
+  | 'cog';
+
+interface Props {
+  name: IconName;
+  class?: string;
+  label?: string;
+}
+
+const { name, class: className = 'h-4 w-4', label } = Astro.props;
+const ariaProps = label
+  ? { role: 'img' as const, 'aria-label': label }
+  : { 'aria-hidden': 'true' as const };
+---
+
+{name === 'home' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M3 10.5 12 3l9 7.5" />
+    <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5" />
+  </svg>
+)}
+{name === 'folder' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+  </svg>
+)}
+{name === 'puzzle' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z" />
+  </svg>
+)}
+{name === 'book' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+  </svg>
+)}
+{name === 'file-text' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+    <path d="M14 2v6h6" />
+    <path d="M8 13h8" />
+    <path d="M8 17h6" />
+  </svg>
+)}
+{name === 'github' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" class={className} {...ariaProps}>
+    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+  </svg>
+)}
+{name === 'linkedin' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" class={className} {...ariaProps}>
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+  </svg>
+)}
+{name === 'itch' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" class={className} {...ariaProps}>
+    <path d="M3.13 1.34C2.08 1.96.2 4.18.08 4.9v1.58c0 1.44 1.35 2.7 2.57 2.7 1.47 0 2.7-1.22 2.7-2.66 0 1.44 1.18 2.66 2.66 2.66 1.47 0 2.62-1.22 2.62-2.66 0 1.44 1.24 2.66 2.71 2.66s2.71-1.22 2.71-2.66c0 1.44 1.15 2.66 2.62 2.66 1.48 0 2.66-1.22 2.66-2.66 0 1.44 1.23 2.66 2.7 2.66 1.22 0 2.57-1.26 2.57-2.7V4.9c-.12-.72-2-2.94-3.05-3.56H3.13Zm6.9 9.2c-.86.94-2.1 1.44-3.36 1.24-.83-.13-1.56-.58-2.07-1.24-.47.58-1.15.99-1.88 1.14v7.72c0 1.68 1.22 3.26 3.24 3.26h12.08c2.02 0 3.24-1.58 3.24-3.26v-7.72c-.73-.15-1.41-.56-1.88-1.14-.51.66-1.24 1.11-2.07 1.24-1.26.2-2.5-.3-3.36-1.24-.82.93-2.03 1.43-3.27 1.24-.75-.11-1.45-.5-1.97-1.08-.23.26-.48.49-.7.68Zm-.67 2.94 1.9 1.92h1.48l1.9-1.92v3.78h-1.6v-1.24h-2.08v1.24H9.36v-3.78Zm-2.54 1.02h1.5v1.5h-1.5v-1.5Zm8.86 0h1.5v1.5h-1.5v-1.5Z" />
+  </svg>
+)}
+{name === 'nexus' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M12 2 4 6.5v11L12 22l8-4.5v-11L12 2Z" />
+    <path d="M8.5 15.5v-7l7 7v-7" />
+  </svg>
+)}
+{name === 'curseforge' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" class={className} {...ariaProps}>
+    <path d="M18.33 9.18S22.5 8.5 23 5.5h-6.64V4H2l1.64 2.84H1s.82 3.2 4.86 3.45c0 0-.2 1.72 1.76 2.92l-1.92 4.9c-.18.46.16.89.64.89h11.32c.48 0 .82-.43.64-.89l-1.92-4.9c1.96-1.2 1.95-4.03 1.95-4.03Zm-8.8 7.5 1.12-2.7h2.7l1.12 2.7H9.53Z" />
+  </svg>
+)}
+{name === 'youtube' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" class={className} {...ariaProps}>
+    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+  </svg>
+)}
+{name === 'instagram' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <rect width="20" height="20" x="2" y="2" rx="5" />
+    <circle cx="12" cy="12" r="4.5" />
+    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+  </svg>
+)}
+{name === 'unity' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" class={className} {...ariaProps}>
+    <path d="m12.92 2.2 6.45 3.72-2.36 1.36-4.09-2.36V2.2Zm7.46 5.44v7.45l-2.36-1.36V9.01l2.36-1.37Zm-1 9.18-6.46 3.73v-2.73l4.1-2.36 2.36 1.36Zm-8.3 3.73-6.45-3.73 2.36-1.36 4.09 2.36v2.73Zm-7.46-5.46V7.64l2.36 1.37v4.72l-2.36 1.36Zm1-9.17 6.46-3.72v2.72L6.98 7.28 4.62 5.92ZM12 8.27l3.24 1.87v3.72L12 15.73l-3.24-1.87v-3.72L12 8.27Z" />
+  </svg>
+)}
+{name === 'csharp' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M12.5 7.5a5 5 0 1 0 0 9" />
+    <path d="M16.5 8.5v7M20 8.5v7M15 10.7h6.5M15 13.5h6.5" />
+  </svg>
+)}
+{name === 'java' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+    <path d="M6 2v3M10 2v3M14 2v3" />
+  </svg>
+)}
+{name === 'kotlin' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" class={className} {...ariaProps}>
+    <path d="M3 3h18l-9 9 9 9H3V3Z" />
+  </svg>
+)}
+{name === 'python' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M12 3c-3 0-4.5 1.2-4.5 3.5V9h5v1H6.5C4.2 10 3 11.5 3 14.5S4.2 19 6.5 19H8v-2.5c0-2 1.3-3.5 3.5-3.5h4c1.7 0 3-1.3 3-3V6.5C18.5 4.2 16.5 3 12 3Z" />
+    <path d="M12 21c3 0 4.5-1.2 4.5-3.5V15h-5v-1h6c2.3 0 3.5-1.5 3.5-4.5S19.8 5 17.5 5H16" />
+    <circle cx="9.75" cy="6.25" r=".75" fill="currentColor" stroke="none" />
+    <circle cx="14.25" cy="17.75" r=".75" fill="currentColor" stroke="none" />
+  </svg>
+)}
+{name === 'minecraft' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="m12 2.5 8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4L12 2.5Z" />
+    <path d="M12 12.2 20.5 7.4M12 12.2 3.5 7.4M12 12.2v9.3" />
+  </svg>
+)}
+{name === 'bannerlord' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M12 2.5 4.5 5.5v6c0 5 3.2 8.7 7.5 10 4.3-1.3 7.5-5 7.5-10v-6L12 2.5Z" />
+    <path d="M12 7v9M8.5 10.5h7" />
+  </svg>
+)}
+{name === 'gamepad' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <line x1="6" x2="10" y1="12" y2="12" />
+    <line x1="8" x2="8" y1="10" y2="14" />
+    <circle cx="15.5" cy="13" r=".75" fill="currentColor" />
+    <circle cx="17.5" cy="11" r=".75" fill="currentColor" />
+    <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5Z" />
+  </svg>
+)}
+{name === 'download' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <path d="m7 10 5 5 5-5" />
+    <path d="M12 15V3" />
+  </svg>
+)}
+{name === 'star' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+  </svg>
+)}
+{name === 'trophy' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+    <path d="M4 22h16" />
+    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+  </svg>
+)}
+{name === 'users' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </svg>
+)}
+{name === 'arrow-right' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M5 12h14" />
+    <path d="m12 5 7 7-7 7" />
+  </svg>
+)}
+{name === 'external' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M15 3h6v6" />
+    <path d="M10 14 21 3" />
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+  </svg>
+)}
+{name === 'sparkles' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+  </svg>
+)}
+{name === 'printer' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+    <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+    <rect width="12" height="8" x="6" y="14" rx="1" />
+  </svg>
+)}
+{name === 'map-pin' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+)}
+{name === 'terminal' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <polyline points="4 17 10 11 4 5" />
+    <line x1="12" x2="20" y1="19" y2="19" />
+  </svg>
+)}
+{name === 'layers' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+    <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+    <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+  </svg>
+)}
+{name === 'cpu' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <rect width="16" height="16" x="4" y="4" rx="2" />
+    <rect width="6" height="6" x="9" y="9" rx="1" />
+    <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+  </svg>
+)}
+{name === 'code' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <polyline points="16 18 22 12 16 6" />
+    <polyline points="8 6 2 12 8 18" />
+  </svg>
+)}
+{name === 'cog' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class={className} {...ariaProps}>
+    <circle cx="12" cy="12" r="3.2" />
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+  </svg>
+)}

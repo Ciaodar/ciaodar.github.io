@@ -1,0 +1,74 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  cover?: string;
+  title: string;
+  slugKey: string;
+  aspect?: 'video' | 'wide';
+  loading?: 'eager' | 'lazy';
+  stamp?: string;
+}
+
+const {
+  cover,
+  title,
+  slugKey,
+  aspect = 'video',
+  loading = 'lazy',
+  stamp,
+} = Astro.props;
+
+// Square emblems / title logos stay uncropped inside a dark specimen mat
+const CONTAIN_KEYS = new Set([
+  'hold-to-attack',
+  'slapcook',
+  'vulkanic-lite',
+  'beautifulkan',
+  'questliner-framework',
+  'not-a-noble',
+  'cc-fihrist',
+  'autodoc',
+  'venerable-knowledge',
+]);
+
+const useContain = CONTAIN_KEYS.has(slugKey);
+const aspectClass = aspect === 'wide' ? 'aspect-[16/8.5]' : 'aspect-video';
+---
+
+<div class="w-full overflow-hidden border-b-[1.5px] border-border">
+  {stamp && (
+    <div class="flex items-center justify-between border-b border-border-subtle bg-surface-muted px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink">
+      <span>{stamp}</span>
+      <span class="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
+    </div>
+  )}
+
+  <div
+    class:list={[
+      'relative w-full overflow-hidden',
+      aspectClass,
+      cover ? 'bg-plate-dark' : 'bg-surface-muted',
+    ]}
+  >
+    {cover ? (
+      <img
+        src={cover}
+        alt={title}
+        loading={loading}
+        class:list={[
+          'h-full w-full transition-transform duration-300 ease-[var(--ease-out-quint)] group-hover:scale-[1.03]',
+          useContain ? 'object-contain p-2' : 'object-cover',
+        ]}
+      />
+    ) : (
+      /* Clean mechanical gear mark for plugin entries without screenshots (e.g. MoreTpCommandsPlugin) */
+      <div class="flex h-full w-full flex-col items-center justify-center gap-2.5 bg-surface-muted text-ink">
+        <Icon name="cog" class="h-12 w-12 stroke-[1.4]" />
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+          C# PLUGIN
+        </span>
+      </div>
+    )}
+  </div>
+</div>

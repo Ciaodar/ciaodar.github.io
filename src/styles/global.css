@@ -2,60 +2,54 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-muted: #f1f3f5;
-  --ink: #09090b;
-  --ink-secondary: #3f3f46;
-  --ink-muted: #475569;
-  --border: #e4e4e7;
-  --border-strong: #18181b;
-  --primary: #18181b;
-  --on-primary: #fafafa;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --destructive: #dc2626;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #09090b;
-    --surface: #111113;
-    --surface-muted: #18181b;
-    --ink: #fafafa;
-    --ink-secondary: #d4d4d8;
-    --ink-muted: #a1a1aa;
-    --border: #27272a;
-    --border-strong: #f4f4f5;
-    --primary: #fafafa;
-    --on-primary: #09090b;
-    --accent: #60a5fa;
-    --accent-hover: #93c5fd;
-    --destructive: #ef4444;
-  }
+  /* Teenage Engineering / Playdate Dark Hardware Studio Catalogue */
+  --bg: #111110;
+  --surface: #181715;
+  --surface-paper: #1d1c19;
+  --surface-muted: #262420;
+  --ink: #f4f1ea;
+  --ink-secondary: #cdc8be;
+  --ink-muted: #9a9488;
+  --border: #403d37;
+  --border-subtle: #2d2b27;
+  --border-strong: #f4f1ea;
+  --primary: #f4f1ea;
+  --on-primary: #111110;
+  --accent: #f05323;
+  --accent-hover: #ff6738;
+  --on-accent: #ffffff;
+  --cobalt: #6ba3ff;
+  --cobalt-hover: #93bdff;
+  --plate-dark: #0a0a09;
+  --shadow-hard: #050504;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-paper: var(--surface-paper);
   --color-surface-muted: var(--surface-muted);
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
   --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-destructive: var(--destructive);
+  --color-on-accent: var(--on-accent);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-hover: var(--cobalt-hover);
+  --color-plate-dark: var(--plate-dark);
 
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Bricolage Grotesque", "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --radius-xs: 2px;
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-exit: cubic-bezier(0.4, 0, 1, 1);
 }
@@ -77,18 +71,23 @@
     flex-direction: column;
     background-color: var(--bg);
     color: var(--ink);
-    font-feature-settings: "kern" 1, "liga" 1;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--accent) 24%, transparent);
-    color: var(--ink);
+    background-color: var(--accent);
+    color: #ffffff;
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 2px;
   }
 
   time,
@@ -97,57 +96,135 @@
   }
 }
 
-/* Editorial prose refinements (light + dark aware) */
+/* Tactile Dark Hardware Studio Primitives (Zero Blur, Zero Gradients, Zero Glow) */
+.plate {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  box-shadow: 5px 5px 0 0 var(--shadow-hard);
+}
+
+.plate-interactive {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 0 var(--shadow-hard);
+  transition:
+    transform 160ms var(--ease-out-quint),
+    border-color 140ms ease-out,
+    box-shadow 160ms var(--ease-out-quint);
+}
+
+.plate-interactive:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--border-strong);
+  box-shadow: 6px 6px 0 0 var(--accent);
+}
+
+.plate-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--accent);
+}
+
+.hw-btn {
+  border: 1.5px solid var(--border-strong);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 0 var(--shadow-hard);
+  transition:
+    transform 120ms var(--ease-out-quint),
+    box-shadow 120ms var(--ease-out-quint),
+    background-color 120ms ease-out,
+    border-color 120ms ease-out;
+}
+
+.hw-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 var(--accent);
+}
+
+.hw-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--accent);
+}
+
+.hw-btn-accent {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.hw-btn-accent:hover {
+  border-color: var(--accent-hover);
+  background-color: var(--accent-hover);
+  box-shadow: 4px 4px 0 0 var(--border-strong);
+}
+
+.hw-btn-ink {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.hw-btn-paper {
+  border-color: var(--border);
+  background-color: var(--surface-paper);
+  color: var(--ink);
+}
+
+.hw-btn-paper:hover {
+  border-color: var(--border-strong);
+}
+
+/* Editorial prose refinements */
 .editorial-prose {
   --tw-prose-body: var(--ink-secondary);
   --tw-prose-headings: var(--ink);
   --tw-prose-lead: var(--ink-secondary);
-  --tw-prose-links: var(--accent);
+  --tw-prose-links: var(--cobalt);
   --tw-prose-bold: var(--ink);
   --tw-prose-counters: var(--ink-muted);
-  --tw-prose-bullets: var(--ink-muted);
+  --tw-prose-bullets: var(--accent);
   --tw-prose-hr: var(--border);
   --tw-prose-quotes: var(--ink);
-  --tw-prose-quote-borders: var(--border-strong);
+  --tw-prose-quote-borders: var(--accent);
   --tw-prose-code: var(--ink);
-  --tw-prose-pre-bg: #111113;
-  --tw-prose-pre-code: #f4f4f5;
+  --tw-prose-pre-bg: #0a0a09;
+  --tw-prose-pre-code: #f4f1ea;
   --tw-prose-th-borders: var(--border-strong);
   --tw-prose-td-borders: var(--border);
   font-size: 1.0625rem;
-  line-height: 1.75;
-  max-width: 65ch;
+  line-height: 1.76;
+  max-width: 66ch;
 }
 
 .editorial-prose :where(a):not(:where([class~="not-prose"] *)) {
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  transition: color 140ms ease-out, text-decoration-color 140ms ease-out;
+  text-decoration-thickness: 1.5px;
+  transition: color 140ms ease-out;
 }
 
 .editorial-prose :where(a:hover):not(:where([class~="not-prose"] *)) {
   color: var(--accent-hover);
-  text-decoration-color: var(--accent-hover);
 }
 
 .editorial-prose :where(h1, h2, h3, h4):not(:where([class~="not-prose"] *)) {
+  font-family: var(--font-display);
   letter-spacing: -0.02em;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .editorial-prose :where(pre):not(:where([class~="not-prose"] *)) {
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: 2px;
 }
 
 .editorial-prose :where(code):not(:where(pre code, [class~="not-prose"] *)) {
   font-family: var(--font-mono);
-  font-size: 0.875em;
+  font-size: 0.87em;
   background-color: var(--surface-muted);
   border: 1px solid var(--border);
   border-radius: 2px;
-  padding: 0.125rem 0.35rem;
+  padding: 0.1rem 0.35rem;
   font-weight: 500;
 }
 
@@ -170,7 +247,7 @@
   }
 }
 
-/* ATS-Compliant Print Rules for /cv and /tr/cv (always pure black on white) */
+/* ATS-Compliant Print Rules for /cv and /tr/cv (ALWAYS pure black on white A4) */
 @page {
   size: A4;
   margin: 13mm 15mm;
@@ -181,22 +258,23 @@
     color-scheme: light !important;
     --bg: #ffffff !important;
     --surface: #ffffff !important;
+    --surface-paper: #ffffff !important;
     --surface-muted: #ffffff !important;
     --ink: #000000 !important;
     --ink-secondary: #18181b !important;
     --ink-muted: #27272a !important;
-    --border: #18181b !important;
+    --border: #000000 !important;
+    --border-subtle: #3f3f46 !important;
     --border-strong: #000000 !important;
-    --primary: #000000 !important;
-    --on-primary: #ffffff !important;
     --accent: #000000 !important;
-    --accent-hover: #000000 !important;
+    --cobalt: #000000 !important;
   }
 
   html,
   body {
     background: #ffffff !important;
     color: #000000 !important;
+    font-family: "Work Sans", ui-sans-serif, system-ui, sans-serif !important;
     font-size: 9.5pt;
     line-height: 1.38;
     min-height: 0 !important;
@@ -208,6 +286,7 @@
     margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
+    border-radius: 0 !important;
     background: #ffffff !important;
     color: #000000 !important;
   }
@@ -220,6 +299,7 @@
   .cv-document h1,
   .cv-document h2,
   .cv-document h3 {
+    font-family: "Work Sans", ui-sans-serif, system-ui, sans-serif !important;
     color: #000000 !important;
     break-after: avoid;
     page-break-after: avoid;

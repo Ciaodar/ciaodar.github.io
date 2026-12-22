@@ -12,6 +12,7 @@ techStack:
   - ShaderLab
 repoUrl: "https://github.com/Ciaodar/SevenSliceSamurai"
 liveUrl: "https://emr1k.itch.io/seven-slice-samurai"
+cover: "/images/projects/seven-slice-samurai.gif"
 order: 11
 lang: tr
 slugKey: seven-slice-samurai

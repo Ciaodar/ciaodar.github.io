@@ -11,6 +11,7 @@ techStack:
   - PyInstaller
   - GitHub Actions
 repoUrl: "https://github.com/Ciaodar/McrconPyPanel"
+cover: "/images/projects/mcrcon-py-panel.webp"
 order: 13
 lang: tr
 slugKey: mcrcon-py-panel

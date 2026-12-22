@@ -11,6 +11,7 @@ techStack:
   - JavaScript
   - Markdown
 repoUrl: "https://github.com/farukclk/AutoDoc"
+cover: "/images/projects/autodoc.webp"
 order: 14
 lang: en
 slugKey: autodoc

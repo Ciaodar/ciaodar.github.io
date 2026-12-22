@@ -12,7 +12,7 @@ techStack:
   - RAG
   - JSON
 repoUrl: "https://github.com/Ciaodar/YapayDenge"
-cover: "/images/projects/yapay-denge.png"
+cover: "/images/projects/yapay-denge.webp"
 featured: true
 order: 2
 lang: tr

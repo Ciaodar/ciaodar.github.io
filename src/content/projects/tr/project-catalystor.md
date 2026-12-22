@@ -5,8 +5,8 @@ pubDate: 2025-11-02
 category: jam
 status: released
 jam: "HUJAM’25"
-role: "Oyun Geliştirici"
-team: "ACM Gazi Yelken"
+role: "Takım Kaptanı & Oyun Geliştirici"
+team: "Yelken"
 techStack:
   - Unity 3D
   - C#
@@ -18,4 +18,4 @@ lang: tr
 slugKey: project-catalystor
 ---
 
-**HUJAM’25** (Hacettepe Üniversitesi, tema: *Devrim*) için ACM Gazi Yelken ekibiyle geliştirildi. Oyuncu bir mucit olarak elektrik, ampul ve otomobil gibi icatları ortaya çıkarırken farklı siyasi grupların beklentilerini ve kaynakları dengeliyor.
+**HUJAM’25** (Hacettepe Üniversitesi, tema: *Devrim*) için Yelken ekibiyle geliştirildi. Oyuncu bir mucit olarak elektrik, ampul ve otomobil gibi icatları ortaya çıkarırken farklı siyasi grupların beklentilerini ve kaynakları dengeliyor.
