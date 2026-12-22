@@ -18,6 +18,8 @@ const projects = defineCollection({
     repoUrl: z.url().optional(),
     liveUrl: z.url().optional(),
     youtubeUrl: z.url().optional(),
+    embedUrl: z.url().optional(),
+    embedTitle: z.string().optional(),
     cover: z.string().optional(),
     featured: z.boolean().default(false),
     order: z.number().default(0),
