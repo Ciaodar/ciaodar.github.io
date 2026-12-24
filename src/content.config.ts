@@ -56,6 +56,8 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    embedUrl: z.url().optional(),
+    embedTitle: z.string().optional(),
     draft: z.boolean().default(false),
     lang: z.enum(['en', 'tr']),
     slugKey: z.string(),
